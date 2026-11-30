@@ -16,7 +16,7 @@ velas.vicecorta.tech {
 	file_server
 }
 
-painel.vicecorta.tech {
+anuncios.vicecorta.tech {
 	tls {
 		issuer acme {
 			disable_http_challenge
