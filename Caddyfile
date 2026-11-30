@@ -8,31 +8,30 @@ velas.vicecorta.tech {
 			disable_http_challenge
 		}
 	}
-	root * /site/repo
-	@private path /docker-compose.yml /Caddyfile /.git/* /README.md /painel/*
-	respond @private 404
 	encode gzip
-	header /img/* Cache-Control "public, max-age=604800"
-	file_server
-}
 
-anuncios.vicecorta.tech {
-	tls {
-		issuer acme {
-			disable_http_challenge
-		}
-	}
-	encode gzip
-	handle /data.json {
+	# painel dos anúncios em /painel/ (público, fora do Google)
+	redir /painel /painel/
+	handle /painel/data.json {
+		uri strip_prefix /painel
 		root * /painel-data
 		header Cache-Control "no-store"
 		file_server
 	}
-	handle {
+	handle_path /painel/* {
 		root * /site/repo/painel
 		@codigo path /fetch.mjs
 		respond @codigo 404
 		header Cache-Control "no-cache"
+		header X-Robots-Tag "noindex"
+		file_server
+	}
+
+	handle {
+		root * /site/repo
+		@private path /docker-compose.yml /Caddyfile /.git/* /README.md
+		respond @private 404
+		header /img/* Cache-Control "public, max-age=604800"
 		file_server
 	}
 }

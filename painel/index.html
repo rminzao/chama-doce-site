@@ -136,7 +136,7 @@ function desenhar(d) {
 
 async function carregar() {
   try {
-    const r = await fetch("/data.json?t=" + Date.now(), { cache: "no-store" });
+    const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
     if (r.ok) desenhar(await r.json());
   } catch {}
 }

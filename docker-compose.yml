@@ -10,8 +10,10 @@ services:
     depends_on:
       code:
         condition: service_completed_successfully
+    # só local: o nginx do CirculaFlow publica velas.vicecorta.tech (443) e repassa o desafio ACME (80)
     ports:
-      - "443:443"
+      - "127.0.0.1:8443:443"
+      - "127.0.0.1:8082:80"
     volumes:
       - site:/site:ro
       - painel_data:/painel-data:ro
