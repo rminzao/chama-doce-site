@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nota Certa 2027 — Guia Prático do IBS e da CBS</title>
-<meta name="description" content="O que muda na sua nota fiscal em 1º de janeiro de 2027, como montar a base de cálculo e como preencher IBS e CBS, com a fonte de cada número.">
+<title>Nota Certa 2027 — Mapas Mentais e Guia Prático do IBS e da CBS</title>
+<meta name="description" content="Entenda IBS, CBS, Imposto Seletivo e o que muda na sua nota fiscal em 2027 com 11 mapas mentais, um guia prático e uma calculadora. Com a fonte oficial de cada número.">
+<meta property="og:title" content="Nota Certa 2027 — a reforma tributária em mapas">
+<meta property="og:description" content="11 mapas mentais + guia prático + planilha calculadora de IBS e CBS.">
+<meta property="og:image" content="https://notacerta.vicecorta.tech/img/mockup.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Fira+Sans:wght@400;500;600;700&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Fira+Sans:wght@400;500;600;700&family=Anonymous+Pro:wght@400;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/mockup.webp">
 <script>
   // ===== CONFIGURAÇÃO =====
   window.NC = {
@@ -24,86 +28,117 @@ fbq('track','ViewContent',{content_name:'Nota Certa 2027',value:window.NC.preco,
 }
 </script>
 <style>
-:root{--ink:#14213D;--ink2:#1E2E52;--soft:#5B6677;--rule:#CBD2DC;--paper:#FFFFFF;--tint:#F3F5F8;--cbs:#0E7C66;--ibs:#2F4FC7;--is:#B42318;--hl:#FFE66D;
---serif:'Bitter',Georgia,serif;--sans:'Fira Sans',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,monospace}
+:root{--ink:#14213D;--ink2:#1E2E52;--soft:#5B6677;--rule:#CBD2DC;--paper:#FFFFFF;--tint:#F3F5F8;--warm:#FFFBEA;--cbs:#0E7C66;--ibs:#2F4FC7;--is:#B42318;--mix:#7A4E9B;--hl:#FFE66D;
+--serif:'Bitter',Georgia,serif;--sans:'Fira Sans',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,monospace;--hand:'Kalam','Comic Sans MS',cursive}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
-h2{font-size:clamp(27px,6vw,38px);margin-bottom:14px}
-h3{font-size:20px;margin-bottom:6px}
+h2{font-size:clamp(28px,6vw,40px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
 p{margin:0 0 14px}
 a{color:inherit}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-.narrow{max-width:680px}
-section{padding:56px 0}
-.lead{font-size:19px;color:var(--soft)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.narrow{max-width:700px}
+section{padding:60px 0}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
 mark{background:var(--hl);color:var(--ink);padding:0 3px}
 :focus-visible{outline:3px solid var(--hl);outline-offset:3px}
 .cbs{color:var(--cbs)}.ibs{color:var(--ibs)}.is{color:var(--is)}
+.hand{font-family:var(--hand);font-weight:700}
+.mk{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);padding:0 4px}
+.papel{background-color:#fff;background-image:radial-gradient(#CDD4DF 1px,transparent 1.2px);background-size:22px 22px}
 
 .top{background:var(--hl);color:var(--ink);font-size:14px;font-weight:600;text-align:center;padding:9px 14px}
 
 /* HERO */
-.hero{background:var(--ink);color:#fff;padding:34px 0 52px}
-.hero-grid{display:grid;gap:34px;align-items:center}
-.brand{font-family:var(--serif);font-weight:700;font-size:19px;margin-bottom:26px}
+.hero{background:var(--ink);color:#fff;padding:30px 0 40px;overflow:hidden;background-image:radial-gradient(#253660 1px,transparent 1.2px);background-size:22px 22px}
+.hero-grid{display:grid;gap:26px;align-items:center}
+.brand{font-family:var(--serif);font-weight:700;font-size:19px;margin-bottom:22px}
 .brand span{color:var(--hl)}
-.hero h1{font-size:clamp(38px,9.5vw,62px);margin-bottom:16px}
-.hero .lead{color:#D3DAE6;max-width:34ch}
-.cta{display:inline-flex;justify-content:center;align-items:center;width:100%;max-width:440px;background:var(--hl);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;padding:18px 24px;border:2px solid var(--hl);transition:transform .12s}
-.cta:hover{transform:translateY(-2px)}
-.cta.ghost{background:transparent;color:inherit;border-color:currentColor;font-weight:600}
-.fine{font-size:14px;color:#AEB8C9;margin-top:12px}
-
-/* mini nota fiscal (momento animado do hero) */
-.nf{background:#fff;color:var(--ink);border:2px solid var(--ink2);box-shadow:10px 10px 0 rgba(255,230,109,.9);font-variant-numeric:tabular-nums}
-.nf-head{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:10px 14px;font-size:12px;color:var(--soft);letter-spacing:.02em}
-.nf-grid{display:grid;grid-template-columns:1fr 1fr 1fr}
-.f{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 12px;min-height:62px;position:relative}
-.f:nth-child(3n){border-right:0}
-.f b{display:block;font-size:11px;color:var(--soft);font-weight:500;letter-spacing:.02em}
-.f span{font-family:var(--mono);font-size:19px;font-weight:700}
-.f.old span{position:relative}
-.f.old span:after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:3px;background:var(--is);transform:scaleX(0);transform-origin:left;animation:risca .5s ease-out forwards}
-.f.old:nth-child(5) span:after{animation-delay:1.1s}.f.old:nth-child(6) span:after{animation-delay:1.4s}
-.f.new{background:var(--hl);opacity:0;animation:entra .5s ease-out 2s forwards}
-.f.new.i2{animation-delay:2.3s}.f.new.i3{animation-delay:2.6s}
-.nf-foot{display:flex;justify-content:space-between;padding:10px 14px;font-size:13px}
-.nf-foot b{font-family:var(--mono);font-size:16px}
-@keyframes risca{to{transform:scaleX(1)}}
-@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.f.old span:after{animation:none;transform:scaleX(1)}.f.new{animation:none;opacity:1}}
-.nf-cap{font-size:13px;color:#AEB8C9;margin-top:16px}
-
-@media (min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}.hero{padding:44px 0 72px}}
+.hero h1{font-size:clamp(34px,8vw,56px);margin-bottom:16px}
+.hero h1 .hand{color:var(--hl);font-size:1.08em;display:inline-block;transform:rotate(-1.5deg)}
+.hero .lead{color:#D3DAE6;max-width:44ch}
+.checks{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:7px}
+.checks li{padding-left:30px;position:relative}
+.checks li:before{content:"";position:absolute;left:2px;top:5px;width:16px;height:9px;border-left:3px solid var(--hl);border-bottom:3px solid var(--hl);transform:rotate(-45deg)}
+.cta{display:inline-flex;justify-content:center;align-items:center;width:100%;max-width:460px;background:var(--hl);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;padding:18px 24px;border:2px solid var(--hl);border-radius:10px;transition:transform .12s,box-shadow .12s;box-shadow:0 5px 0 #C9AE1F}
+.cta:hover{transform:translateY(-2px);box-shadow:0 7px 0 #C9AE1F}
+.fine{font-size:14px;color:#AEB8C9;margin-top:14px}
+.mock{position:relative}
+.mock img{filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+.mock .nota{position:absolute;right:4%;bottom:-6px;font-family:var(--hand);font-weight:700;color:var(--hl);font-size:22px;transform:rotate(-4deg)}
+@media (max-width:919px){.mock{order:-1;margin:0 -6px}}
+@media (min-width:920px){.hero-grid{grid-template-columns:1fr 1.05fr}.hero{padding:40px 0 64px}}
 
 /* contagem */
-.conta{border-bottom:1px solid var(--rule);padding:22px 0}
-.conta .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
-.conta strong{font-family:var(--serif);font-size:34px}
+.conta{border-bottom:1px solid var(--rule);padding:20px 0;background:var(--warm)}
+.conta .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:center;text-align:center}
+.conta strong{font-family:var(--serif);font-size:32px}
 .conta span{color:var(--soft)}
 
+/* galeria de mapas */
+.mapas h2 .hand{font-size:1.1em}
+.trilho{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,560px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 22px;margin:26px -20px 0;scrollbar-width:thin}
+.trilho button{all:unset;cursor:zoom-in;scroll-snap-align:start;background:#fff;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 var(--hl);display:block}
+.trilho button:focus-visible{outline:3px solid var(--ibs);outline-offset:3px}
+.trilho img{aspect-ratio:1200/848;width:100%;border-bottom:1px solid var(--rule)}
+.trilho span{display:block;padding:10px 14px;font-weight:600}
+.trilho span i{font-style:normal;font-family:var(--hand);color:var(--soft);font-weight:400;margin-right:6px}
+.dica{font-family:var(--hand);font-size:19px;color:var(--soft);margin-top:4px}
+dialog{border:0;padding:0;max-width:min(96vw,1240px);background:transparent}
+dialog::backdrop{background:rgba(20,33,61,.86)}
+dialog img{border-radius:8px;max-height:84vh;width:auto;margin:0 auto}
+.dlg-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;color:#fff}
+.dlg-bar button{background:#fff;color:var(--ink);border:0;border-radius:8px;padding:10px 16px;font:600 15px var(--sans);cursor:pointer}
+
+/* calculadora */
+.calc{background:var(--tint)}
+.calc-grid{display:grid;gap:22px;margin-top:26px}
+@media (min-width:900px){.calc-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.painel{background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:22px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campos label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.campos label.full{grid-column:1/-1}
+.campos input,.campos select{font:500 17px var(--sans);color:var(--ink);border:1.5px solid var(--rule);border-radius:8px;padding:10px 12px;background:#fff;width:100%}
+.campos input:focus,.campos select:focus{border-color:var(--ibs);outline:none;box-shadow:0 0 0 3px rgba(47,79,199,.18)}
+.anos{display:flex;gap:8px;grid-column:1/-1}
+.anos button{flex:1;font:700 16px var(--sans);padding:10px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+.anos button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.so2026[hidden],.so2027[hidden]{display:none}
+.nota-calc{background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:8px 8px 0 var(--hl);font-variant-numeric:tabular-nums}
+.nota-calc .cab{display:flex;justify-content:space-between;background:var(--ink);color:#fff;padding:12px 16px;font-size:13px;letter-spacing:.03em}
+.linha{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--rule);font-size:15px}
+.linha b{font-family:var(--mono);font-size:17px;white-space:nowrap}
+.linha.menos{color:var(--soft)}
+.linha.base{background:var(--warm);font-weight:700}
+.linha.tot{background:var(--hl);font-weight:700;border-bottom:0}
+.linha.tot b{font-size:21px}
+.tags{padding:12px 16px;font-size:13px;color:var(--soft);border-top:1px solid var(--rule)}
+.tags code{font-family:var(--mono);background:var(--tint);padding:1px 6px;border-radius:4px;color:var(--ink);font-size:14px}
+.aviso{font-size:14px;color:var(--soft);margin-top:14px}
+
 /* o que muda */
-.muda{display:grid;gap:0;border-top:2px solid var(--ink);margin-top:22px}
-.muda div{display:grid;grid-template-columns:110px 1fr;gap:14px;border-bottom:1px solid var(--rule);padding:14px 0}
+.muda{display:grid;border-top:2px solid var(--ink);margin-top:22px}
+.muda div{display:grid;grid-template-columns:120px 1fr;gap:14px;border-bottom:1px solid var(--rule);padding:14px 0}
 .muda b{font-family:var(--mono);font-size:15px}
 @media (max-width:520px){.muda div{grid-template-columns:1fr;gap:2px}}
 
-/* por dentro */
-.dentro{background:var(--tint)}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:26px}
-.shot{background:#fff;border:1px solid var(--rule)}
-.shot img{border-bottom:1px solid var(--rule)}
-.shot p{font-size:14px;color:var(--soft);padding:10px 12px;margin:0}
-
 /* entregáveis */
-.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0;border-top:2px solid var(--ink);margin-top:22px}
-.item{border-bottom:1px solid var(--rule);padding:16px 4px;display:grid;grid-template-columns:56px 1fr;gap:12px}
-.item .tag{font-family:var(--mono);font-size:13px;border:1.5px solid var(--ink);height:max-content;text-align:center;padding:3px 0}
-.item.principal .tag{background:var(--ink);color:#fff}
-.item p{margin:0;font-size:15px;color:var(--soft)}
+.principais{display:grid;gap:20px;margin-top:26px}
+@media (min-width:820px){.principais{grid-template-columns:1fr 1fr}}
+.prod{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;border:1.5px solid var(--ink);border-radius:14px;padding:18px;background:#fff}
+.prod img{border:1px solid var(--rule);border-radius:4px;box-shadow:3px 3px 0 var(--hl)}
+.prod p{margin:0;color:var(--soft);font-size:15px}
+.prod .k{font-family:var(--hand);font-weight:700;color:var(--cbs);font-size:18px;display:block;margin-bottom:2px}
+.bonus{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:22px}
+.bn{background:#fff;border:1px solid var(--rule);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.bn .th{background:var(--tint);height:170px;display:flex;align-items:center;justify-content:center;padding:14px}
+.bn .th img{max-height:142px;width:auto;box-shadow:0 4px 12px rgba(20,33,61,.18)}
+.bn .tx{padding:14px 16px 16px}
+.bn .n{font-family:var(--hand);font-weight:700;color:var(--ibs)}
+.bn p{margin:4px 0 0;font-size:14px;color:var(--soft)}
 
 /* para quem */
 .pq{display:grid;gap:18px}
@@ -117,20 +152,30 @@ mark{background:var(--hl);color:var(--ink);padding:0 3px}
 .fontes li{margin-bottom:8px;break-inside:avoid}
 
 /* planos */
-.planos{display:grid;gap:18px;margin-top:26px}
+.planos{display:grid;gap:22px;margin-top:26px}
 @media (min-width:820px){.planos{grid-template-columns:1fr 1.15fr;align-items:start}}
-.plano{border:2px solid var(--ink);padding:24px}
+.plano{border:2px solid var(--ink);border-radius:16px;padding:24px;background:#fff}
 .plano.dest{box-shadow:10px 10px 0 var(--hl)}
 .plano .nome{font-family:var(--serif);font-size:22px;font-weight:700}
-.plano .preco{font-family:var(--serif);font-size:46px;font-weight:700;margin:6px 0 2px}
+.plano .preco{font-family:var(--serif);font-size:48px;font-weight:700;margin:6px 0 0}
 .plano .preco small{font-size:20px}
-.plano ul{padding-left:20px;margin:14px 0 20px}.plano li{margin-bottom:6px}
+.plano .parc{color:var(--soft);font-size:14px;margin:0 0 6px}
+.plano ul{padding-left:0;list-style:none;margin:14px 0 20px}.plano li{margin-bottom:7px;padding-left:26px;position:relative}
+.plano li:before{content:"";position:absolute;left:3px;top:6px;width:12px;height:7px;border-left:2.5px solid var(--cbs);border-bottom:2.5px solid var(--cbs);transform:rotate(-45deg)}
+.plano li.off{color:#9AA3B2}.plano li.off:before{border:0;content:"–";transform:none;top:0;left:5px;color:#9AA3B2}
 .plano .cta{max-width:none}
-.plano:not(.dest) .cta{background:#fff;border-color:var(--ink)}
-.selo{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;margin-bottom:10px}
+.plano:not(.dest) .cta{background:#fff;border-color:var(--ink);box-shadow:0 5px 0 var(--rule)}
+.selo{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:10px}
 
-.garantia{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;border:2px solid var(--ink);padding:22px;margin-top:30px}
+.garantia{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;border:2px solid var(--ink);border-radius:16px;padding:22px;margin-top:30px;background:var(--warm)}
 .garantia .n{font-family:var(--serif);font-size:58px;font-weight:700;line-height:1;border-right:2px solid var(--ink);padding-right:18px}
+
+/* acesso */
+.passos{display:grid;gap:16px;margin-top:24px;counter-reset:p}
+@media (min-width:820px){.passos{grid-template-columns:repeat(4,1fr)}}
+.passo{border-top:3px solid var(--ink);padding-top:12px}
+.passo:before{counter-increment:p;content:counter(p);font-family:var(--hand);font-weight:700;font-size:34px;line-height:1;color:var(--ibs);display:block;margin-bottom:6px}
+.passo p{color:var(--soft);font-size:15px;margin:0}
 
 /* faq */
 details{border-bottom:1px solid var(--rule);padding:14px 0}
@@ -144,46 +189,100 @@ footer{background:var(--tint);font-size:14px;color:var(--soft);padding:30px 0 90
 
 .sticky{position:fixed;left:0;right:0;bottom:0;background:var(--ink);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;transform:translateY(110%);transition:transform .25s;z-index:9}
 .sticky.on{transform:none}
-.sticky .cta{padding:12px 18px;font-size:16px;max-width:360px}
+.sticky .cta{padding:12px 18px;font-size:16px;max-width:360px;box-shadow:none}
 .sticky span{color:#fff;font-size:14px;display:none}
 @media (min-width:640px){.sticky span{display:block}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
 </style>
 </head>
 <body>
 
-<div class="top">IBS e CBS na nota: a CBS passa a ser cobrada em 1º de janeiro de 2027</div>
+<div class="top">A CBS passa a ser cobrada em 1º de janeiro de 2027. Sua nota já está pronta?</div>
 
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
       <div class="brand">Nota Certa <span>2027</span></div>
-      <h1>Em janeiro, a sua nota fiscal muda.</h1>
-      <p class="lead">PIS e Cofins acabam, a CBS passa a ser cobrada e o IBS ganha parte municipal. Este guia mostra, campo por campo, como calcular e preencher — com a fonte oficial de cada número.</p>
-      <a class="cta js-completo" href="#planos">Quero o guia completo · R$ 37,90</a>
-      <p class="fine">PDF + planilhas no seu e-mail na hora · Garantia de 7 dias</p>
+      <h1>A reforma tributária <span class="hand">em mapas</span>, do jeito que cai na sua nota.</h1>
+      <p class="lead">IBS, CBS, Imposto Seletivo, transição e nota fiscal em 11 mapas mentais de uma página, mais um guia prático com as contas passo a passo.</p>
+      <ul class="checks">
+        <li>Mapas visuais: o que sai, o que entra, quem cobra e quando</li>
+        <li>Como montar a base e calcular IBS e CBS, com exemplos</li>
+        <li>Os campos novos da NF-e, tag por tag</li>
+        <li>Simples, MEI, Lucro Presumido e Lucro Real</li>
+        <li>A fonte oficial de cada número, no rodapé</li>
+      </ul>
+      <a class="cta js-completo" href="#planos">Quero os mapas + guia · R$ 37,90</a>
+      <p class="fine">Acesso imediato no e-mail · Pix ou cartão · Garantia de 7 dias</p>
     </div>
-    <div>
-      <div class="nf" role="img" aria-label="Exemplo de nota fiscal em que PIS e Cofins são riscados e a CBS e o IBS aparecem">
-        <div class="nf-head"><span>DANFE · ITEM 001</span><span>2027</span></div>
-        <div class="nf-grid">
-          <div class="f"><b>VALOR DO ITEM</b><span>1.000,00</span></div>
-          <div class="f"><b>ICMS 18%</b><span>180,00</span></div>
-          <div class="f"><b>IPI</b><span>0,00</span></div>
-          <div class="f"><b>CST · cClassTrib</b><span>000001</span></div>
-          <div class="f old"><b>PIS</b><span>16,50</span></div>
-          <div class="f old"><b>COFINS</b><span>76,00</span></div>
-          <div class="f new"><b>BASE IBS/CBS</b><span>820,00</span></div>
-          <div class="f new i2"><b>CBS</b><span class="cbs">91,84</span></div>
-          <div class="f new i3"><b>IBS UF + MUN</b><span class="ibs">0,82</span></div>
-        </div>
-        <div class="nf-foot"><span>Total com IBS e CBS</span><b>1.092,66</b></div>
-      </div>
-      <p class="nf-cap">Simulação do Exemplo 3 do guia, com a CBS de 11,2% calculada a partir da referência do TCU (ainda depende do Senado).</p>
+    <div class="mock">
+      <img src="img/mockup.webp" width="1200" height="791" alt="Guia Nota Certa 2027, capa dos Mapas Mentais da Reforma Tributária, mapas de visão geral e de reduções, checklist e gabarito da nota">
+      <span class="nota" aria-hidden="true">guia + 11 mapas + 8 bônus</span>
     </div>
   </div>
 </header>
 
-<div class="conta"><div class="wrap"><strong id="dias">—</strong><span id="dias-txt">para a CBS começar a ser cobrada</span></div></div>
+<div class="conta"><div class="wrap"><strong id="dias">—</strong><span id="dias-txt">para a CBS começar a ser cobrada na sua nota</span></div></div>
+
+<section class="mapas papel" id="mapas">
+  <div class="wrap">
+    <h2>Veja os <span class="hand mk">mapas mentais</span> por dentro</h2>
+    <p class="lead">Cada mapa responde a um tema em uma página: o balão do meio é o assunto, cada ramo responde a uma pergunta. Estas são as páginas reais.</p>
+    <div class="trilho" id="trilho"></div>
+    <p class="dica">← arraste para o lado · toque para ampliar</p>
+  </div>
+</section>
+<dialog id="dlg" aria-label="Mapa ampliado"><img id="dlg-img" alt=""><div class="dlg-bar"><button type="button" id="ant">← Anterior</button><span id="dlg-t"></span><button type="button" id="prox">Próximo →</button></div><div class="dlg-bar" style="justify-content:center"><button type="button" id="fechar">Fechar</button></div></dialog>
+
+<section class="calc" id="calculadora">
+  <div class="wrap">
+    <h2>Calcule o IBS e a CBS de um item</h2>
+    <p class="lead">Coloque o valor da sua venda e veja a base e os tributos como vão para a nota. É a mesma lógica da planilha que vem no material, que ainda traz os 173 códigos de cClassTrib.</p>
+    <div class="calc-grid">
+      <form class="painel" id="form" onsubmit="return false">
+        <div class="campos">
+          <div class="anos" role="group" aria-label="Ano da operação"><button type="button" data-ano="2026" aria-pressed="false">2026 (teste)</button><button type="button" data-ano="2027" aria-pressed="true">2027 (CBS cobrada)</button></div>
+          <label>Valor do item (R$)<input id="valor" inputmode="decimal" value="1.000,00"></label>
+          <label>Frete cobrado (R$)<input id="frete" inputmode="decimal" value="0,00"></label>
+          <label>Desconto na nota (R$)<input id="desc" inputmode="decimal" value="0,00"></label>
+          <label>ICMS (%)<input id="icms" inputmode="decimal" value="18"></label>
+          <label>ISS (%)<input id="iss" inputmode="decimal" value="0"></label>
+          <label class="so2027">Referência da CBS (%)<input id="ref" inputmode="decimal" value="11,3"></label>
+          <label class="so2026" hidden>PIS (%)<input id="pis" inputmode="decimal" value="1,65"></label>
+          <label class="so2026" hidden>Cofins (%)<input id="cofins" inputmode="decimal" value="7,6"></label>
+          <label class="full">O que você vende
+            <select id="red">
+              <option value="0|000|000001">Tributação integral (a maioria dos casos)</option>
+              <option value="30|200|200052">Profissão intelectual regulamentada (30% de redução)</option>
+              <option value="40|200|200047">Bares e restaurantes (40%)</option>
+              <option value="50|200|200046">Operações com bens imóveis (50%)</option>
+              <option value="60|200|200029">Saúde humana, Anexo III (60%)</option>
+              <option value="60|200|200028">Educação, Anexo II (60%)</option>
+              <option value="60|200|200034">Alimentos do Anexo VII (60%)</option>
+              <option value="70|200|200027">Locação de imóveis (70%)</option>
+              <option value="100|200|200003">Cesta Básica, Anexo I (alíquota zero)</option>
+            </select>
+          </label>
+        </div>
+      </form>
+      <div>
+        <div class="nota-calc" aria-live="polite">
+          <div class="cab"><span>SIMULAÇÃO · ITEM 001</span><span id="r-ano">2027</span></div>
+          <div class="linha"><span>Valor do item + frete − desconto</span><b id="r-op">—</b></div>
+          <div class="linha menos"><span>(−) ICMS</span><b id="r-icms">—</b></div>
+          <div class="linha menos"><span>(−) ISS</span><b id="r-iss">—</b></div>
+          <div class="linha menos so2026" hidden><span>(−) PIS e Cofins</span><b id="r-pc">—</b></div>
+          <div class="linha base"><span>Base do IBS e da CBS (vBC)</span><b id="r-base">—</b></div>
+          <div class="linha"><span class="cbs">CBS <span id="r-pcbs"></span></span><b class="cbs" id="r-cbs">—</b></div>
+          <div class="linha"><span class="ibs">IBS estadual <span id="r-puf"></span> + municipal <span id="r-pmun"></span></span><b class="ibs" id="r-ibs">—</b></div>
+          <div class="linha tot"><span>Total da nota com IBS e CBS (vNFTot)</span><b id="r-tot">—</b></div>
+          <div class="tags">Na nota: <code id="r-cst">CST 000</code> <code id="r-cct">cClassTrib 000001</code> <span id="r-gred"></span></div>
+        </div>
+        <p class="aviso" id="r-aviso">Em 2027 a CBS é a referência fixada pelo Senado menos 0,1 ponto. O TCU calculou 11,3% e o Senado tem até 15/12/2026 para fixar: quando sair, troque o número acima. ICMS e ISS calculados sobre valor + frete − desconto, para simplificar. Simulação educativa: confira o seu caso com o contador.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap narrow">
@@ -200,37 +299,29 @@ footer{background:var(--tint);font-size:14px;color:var(--soft);padding:30px 0 90
   </div>
 </section>
 
-<section class="dentro">
+<section class="papel" id="recebe">
   <div class="wrap">
-    <h2>Por dentro do material</h2>
-    <p class="lead narrow">Estas são páginas reais do guia e dos bônus. Cada número tem a fonte no rodapé: lei, nota técnica, ato da Receita ou acórdão do TCU.</p>
-    <div class="shots">
-      <figure class="shot" style="margin:0"><img src="img/g9.jpg" alt="Página de exemplos de cálculo do IBS e da CBS" loading="lazy" width="744" height="1052"><p>Exemplos de cálculo conferidos, de venda e de serviço</p></figure>
-      <figure class="shot" style="margin:0"><img src="img/g13.jpg" alt="Página com os novos campos da NF-e" loading="lazy" width="744" height="1052"><p>Os novos campos da NF-e e da NFC-e, tag por tag</p></figure>
-      <figure class="shot" style="margin:0"><img src="img/g12.jpg" alt="Página sobre CST e cClassTrib" loading="lazy" width="744" height="1052"><p>CST e cClassTrib: como escolher o código em 3 perguntas</p></figure>
-      <figure class="shot" style="margin:0"><img src="img/b7.jpg" alt="Bônus gabarito de preenchimento da nota" loading="lazy" width="744" height="1052"><p>Bônus: gabarito de preenchimento, campo a campo</p></figure>
+    <h2>Tudo o que você recebe</h2>
+    <p class="lead">Arquivos em PDF e planilha, para ler no celular, consultar no computador ou imprimir.</p>
+    <div class="principais">
+      <div class="prod"><img src="img/t-mapas.webp" width="520" height="367" alt="Capa dos Mapas Mentais da Reforma Tributária" loading="lazy"><div><span class="k">o coração do material</span><h3>Mapas Mentais da Reforma Tributária</h3><p>11 mapas de uma página: visão geral, por que a reforma existe, CBS, IBS, Imposto Seletivo, transição, base de cálculo, nota fiscal, reduções, regimes e apuração.</p></div></div>
+      <div class="prod"><img src="img/t-guia.webp" width="367" height="520" alt="Capa do Guia Nota Certa 2027" loading="lazy"><div><span class="k">para os detalhes</span><h3>Guia Prático do IBS e da CBS</h3><p>19 páginas com as contas passo a passo, a alíquota da CBS, CST e cClassTrib, campos da nota, notas de crédito e de débito, Simples, IS e os 10 erros mais prováveis.</p></div></div>
+    </div>
+    <h3 style="margin-top:34px;font-size:24px">E mais 8 bônus no plano completo</h3>
+    <div class="bonus">
+      <div class="bn"><div class="th"><img src="img/t-bonus1.webp" width="367" height="520" alt="" loading="lazy"></div><div class="tx"><span class="n">Bônus 1</span><h3>Glossário Visual</h3><p>26 termos da lei e da nota em linguagem direta.</p></div></div>
+      <div class="bn"><div class="th"><img src="img/t-bonus2.webp" width="367" height="520" alt="" loading="lazy"></div><div class="tx"><span class="n">Bônus 2</span><h3>Checklist da Virada 2027</h3><p>O que conferir no cadastro, no sistema e no caixa antes de janeiro.</p></div></div>
+      <div class="bn"><div class="th"><img src="img/t-bonus3.webp" width="520" height="367" alt="" loading="lazy"></div><div class="tx"><span class="n">Bônus 3</span><h3>Linha do Tempo</h3><p>2026 a 2033 em uma página, para imprimir.</p></div></div>
+      <div class="bn"><div class="th"><img src="img/t-bonus4.webp" width="367" height="520" alt="" loading="lazy"></div><div class="tx"><span class="n">Bônus 4</span><h3>Quadro Antes x Depois</h3><p>O sistema atual e o novo, tema por tema.</p></div></div>
+      <div class="bn"><div class="th"><img src="img/t-bonus5.webp" width="367" height="520" alt="" loading="lazy"></div><div class="tx"><span class="n">Bônus 5</span><h3>Tabela CST e cClassTrib</h3><p>Os 173 códigos oficiais, com redução e artigo da lei, em PDF e planilha.</p></div></div>
+      <div class="bn"><div class="th"><img src="img/t-bonus6.webp" width="760" height="487" alt="" loading="lazy"></div><div class="tx"><span class="n">Bônus 6</span><h3>Planilha Calculadora</h3><p>Escolha o ano e o código: a planilha monta a base e calcula item por item.</p></div></div>
+      <div class="bn"><div class="th"><img src="img/t-bonus7.webp" width="367" height="520" alt="" loading="lazy"></div><div class="tx"><span class="n">Bônus 7</span><h3>Gabarito da Nota</h3><p>Cada campo do grupo IBSCBS e a regra para conferir.</p></div></div>
+      <div class="bn"><div class="th"><img src="img/t-bonus8.webp" width="367" height="520" alt="" loading="lazy"></div><div class="tx"><span class="n">Bônus 8</span><h3>Guia por Documento</h3><p>O que muda na NF-e, NFC-e, NFS-e e CT-e, e desde quando.</p></div></div>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="wrap">
-    <h2>O que você recebe</h2>
-    <div class="lista">
-      <div class="item principal"><div class="tag">GUIA</div><div><h3>Nota Certa 2027 — Guia Prático do IBS e da CBS</h3><p>19 páginas: linha do tempo, o que muda em janeiro, alíquota da CBS, base de cálculo, exemplos, reduções, CST e cClassTrib, campos da nota, nota de crédito e de débito, Simples Nacional, Imposto Seletivo, apuração assistida e os 10 erros mais prováveis.</p></div></div>
-      <div class="item"><div class="tag">B1</div><div><h3>Glossário Visual</h3><p>26 termos da lei e da nota em linguagem direta.</p></div></div>
-      <div class="item"><div class="tag">B2</div><div><h3>Checklist da Virada 2027</h3><p>O que conferir no cadastro, no sistema emissor e no caixa antes de janeiro.</p></div></div>
-      <div class="item"><div class="tag">B3</div><div><h3>Linha do Tempo para imprimir</h3><p>2026 a 2033 em uma página, com quanto de ICMS e ISS sobra em cada ano.</p></div></div>
-      <div class="item"><div class="tag">B4</div><div><h3>Quadro Antes x Depois</h3><p>O sistema atual e o novo, tema por tema.</p></div></div>
-      <div class="item"><div class="tag">B5</div><div><h3>Tabela CST e cClassTrib</h3><p>Os 173 códigos oficiais com redução e artigo da lei, em PDF e em planilha com filtro.</p></div></div>
-      <div class="item"><div class="tag">B6</div><div><h3>Planilha Calculadora de IBS e CBS</h3><p>Escolha o ano e o cClassTrib: a planilha monta a base, aplica a redução e calcula os valores do item.</p></div></div>
-      <div class="item"><div class="tag">B7</div><div><h3>Gabarito da Nota</h3><p>Cada campo do grupo IBSCBS, a regra para conferir e as rejeições mais comuns.</p></div></div>
-      <div class="item"><div class="tag">B8</div><div><h3>Guia por Documento Fiscal</h3><p>O que muda e desde quando na NF-e, NFC-e, NFS-e e CT-e.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
   <div class="wrap pq">
     <div><h2>Para quem é</h2><ul><li>Quem emite nota fiscal ou cuida do financeiro de uma empresa</li><li>Auxiliar fiscal, assistente contábil e estudante de contabilidade</li><li>Dono de pequeno negócio que quer entender o que o contador está dizendo</li><li>Quem precisa conferir se o sistema emissor está calculando certo</li></ul></div>
     <div class="nao"><h2>Para quem não é</h2><ul><li>Quem procura consultoria para um caso específico: para isso, fale com o seu contador</li><li>Quem quer curso em vídeo: este é um material para ler, consultar e imprimir</li></ul></div>
@@ -254,30 +345,43 @@ footer{background:var(--tint);font-size:14px;color:var(--soft);padding:30px 0 90
       <div class="plano">
         <div class="nome">Básico</div>
         <div class="preco"><small>R$</small> 27,90</div>
-        <p style="color:var(--soft);margin:0">Pagamento único</p>
-        <ul><li>Guia Nota Certa 2027 (PDF)</li><li>Atualização quando o Senado fixar a CBS</li></ul>
+        <p class="parc">Pagamento único</p>
+        <ul><li>11 Mapas Mentais da Reforma (PDF)</li><li>Guia Prático do IBS e da CBS (PDF)</li><li>Atualização quando o Senado fixar a CBS</li><li class="off">Os 8 bônus</li></ul>
         <a class="cta js-basico" href="#">Quero o básico</a>
       </div>
       <div class="plano dest">
-        <span class="selo">Completo</span>
-        <div class="nome">Guia + 8 bônus</div>
+        <span class="selo">Completo · recomendado</span>
+        <div class="nome">Mapas + guia + 8 bônus</div>
         <div class="preco"><small>R$</small> 37,90</div>
-        <p style="color:var(--soft);margin:0">Pagamento único</p>
-        <ul><li>Guia Nota Certa 2027 (PDF)</li><li>Planilha Calculadora de IBS e CBS</li><li>Tabela dos 173 códigos CST e cClassTrib</li><li>Gabarito da Nota e Guia por Documento Fiscal</li><li>Checklist, Glossário, Linha do Tempo e Antes x Depois</li><li>Atualização quando o Senado fixar a CBS</li></ul>
+        <p class="parc">Pagamento único · R$ 10 a mais que o básico</p>
+        <ul><li>11 Mapas Mentais da Reforma (PDF)</li><li>Guia Prático do IBS e da CBS (PDF)</li><li>Planilha Calculadora de IBS e CBS</li><li>Tabela dos 173 códigos CST e cClassTrib</li><li>Gabarito da Nota e Guia por Documento Fiscal</li><li>Checklist, Glossário, Linha do Tempo e Antes x Depois</li><li>Atualização quando o Senado fixar a CBS</li></ul>
         <a class="cta js-completo" href="#">Quero o completo</a>
       </div>
     </div>
-    <div class="garantia"><div class="n">7</div><div><h3>Dias de garantia</h3><p style="margin:0">Se o material não deixar a reforma mais clara para você, peça o reembolso em até 7 dias pela plataforma de pagamento. Devolvemos todo o valor.</p></div></div>
+    <div class="garantia"><div class="n">7</div><div><h3>Dias de garantia</h3><p style="margin:0">Se o material não deixar a reforma mais clara para você, peça o reembolso em até 7 dias pela plataforma de pagamento. Devolvemos todo o valor, sem precisar explicar.</p></div></div>
   </div>
 </section>
 
-<section style="padding-top:0">
+<section class="papel" style="padding-top:50px">
+  <div class="wrap">
+    <h2>Como é o acesso</h2>
+    <div class="passos">
+      <div class="passo"><h3>Conclua a compra</h3><p>No Pix ou no cartão, pela Kiwify.</p></div>
+      <div class="passo"><h3>Receba o e-mail</h3><p>O acesso à área de membros chega no e-mail da compra assim que o pagamento é aprovado.</p></div>
+      <div class="passo"><h3>Baixe os arquivos</h3><p>Mapas, guia, bônus e planilhas ficam organizados na área de membros.</p></div>
+      <div class="passo"><h3>Estude ou imprima</h3><p>No celular, no computador ou no papel, perto do computador onde você emite as notas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="wrap narrow">
     <h2>Perguntas frequentes</h2>
-    <details><summary>Preciso ser contador para entender?</summary><p>Não. O guia explica do quadro geral até o campo da nota, com exemplos de conta. Quem é da área ganha tempo; quem não é entende o que está mudando.</p></details>
+    <details><summary>Preciso ser contador para entender?</summary><p>Não. Os mapas mostram o quadro geral e o guia desce até o campo da nota, com exemplos de conta. Quem é da área ganha tempo; quem não é entende o que está mudando.</p></details>
     <details><summary>Como eu recebo?</summary><p>Assim que o pagamento é aprovado, o acesso chega no e-mail da compra. No Pix, costuma ser na hora.</p></details>
-    <details><summary>A alíquota da CBS de 2027 já está definida?</summary><p>Ainda não. O TCU calculou a referência em 11,3% e o Senado tem até 15/12/2026 para fixar por resolução. O guia mostra a conta e você recebe a atualização quando a resolução sair.</p></details>
-    <details><summary>Serve para o Simples Nacional?</summary><p>Sim. Há uma página só sobre Simples e MEI: DAS ou regime regular para IBS e CBS, e o crédito de quem compra de empresa do Simples.</p></details>
+    <details><summary>A alíquota da CBS de 2027 já está definida?</summary><p>Ainda não. O TCU calculou a referência em 11,3% e o Senado tem até 15/12/2026 para fixar por resolução. O material mostra a conta e você recebe a atualização quando a resolução sair.</p></details>
+    <details><summary>Serve para o Simples Nacional?</summary><p>Sim. Há um mapa e uma página do guia só sobre Simples e MEI: DAS ou regime regular para IBS e CBS, e o crédito de quem compra de empresa do Simples.</p></details>
+    <details><summary>A calculadora desta página substitui a planilha?</summary><p>Não. Ela calcula um item. A planilha do plano completo calcula vários itens, aplica a redução de qualquer um dos 173 códigos e soma o total da nota.</p></details>
     <details><summary>Substitui o meu contador?</summary><p>Não. É material educativo. Ele ajuda você a entender as regras e conferir o seu sistema, mas decisões do seu caso devem passar pelo seu contador.</p></details>
     <details><summary>Posso pagar no Pix ou cartão?</summary><p>Sim, os dois.</p></details>
     <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir o reembolso pela plataforma ou pelo e-mail de suporte.</p></details>
@@ -291,7 +395,7 @@ footer{background:var(--tint);font-size:14px;color:var(--soft);padding:30px 0 90
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><span>Nota Certa 2027 · guia + 8 bônus</span><a class="cta js-completo" href="#planos">Quero por R$ 37,90</a></div>
+<div class="sticky" id="sticky"><span>Nota Certa 2027 · mapas + guia + 8 bônus</span><a class="cta js-completo" href="#planos">Quero por R$ 37,90</a></div>
 
 <script>
 (function(){
@@ -299,17 +403,73 @@ footer{background:var(--tint);font-size:14px;color:var(--soft);padding:30px 0 90
   function comQs(u){ return qs ? u + (u.indexOf('?') < 0 ? '?' : '&') + qs : u; }
   document.querySelectorAll('.js-basico').forEach(function(a){ a.href = comQs(window.NC.checkoutBasico); });
   document.querySelectorAll('.planos .js-completo, .sticky .js-completo').forEach(function(a){ a.href = comQs(window.NC.checkoutCompleto); });
+
   // contagem real até 01/01/2027 (horário de Brasília)
   var alvo = new Date('2027-01-01T00:00:00-03:00'), d = Math.ceil((alvo - new Date())/86400000);
   var el = document.getElementById('dias'), tx = document.getElementById('dias-txt');
   if (d > 1){ el.textContent = d + ' dias'; } else if (d === 1){ el.textContent = '1 dia'; }
   else { el.textContent = 'Já começou:'; tx.textContent = 'a CBS está sendo cobrada desde 1º de janeiro de 2027'; }
+
+  // barra fixa
   var st = document.getElementById('sticky'), hero = document.querySelector('.hero'), pl = document.getElementById('planos');
   if ('IntersectionObserver' in window){
     var h = true, p = false, upd = function(){ st.classList.toggle('on', !h && !p); };
     new IntersectionObserver(function(e){ h = e[0].isIntersecting; upd(); }).observe(hero);
     new IntersectionObserver(function(e){ p = e[0].isIntersecting; upd(); }).observe(pl);
   }
+
+  // galeria de mapas
+  var MAPAS = ['Visão geral da reforma','Por que a reforma existe','CBS explicada','IBS explicado','Imposto Seletivo','Transição de 2026 a 2033','Base de cálculo','A nota fiscal com IBS e CBS','Reduções de alíquota','E o meu regime?','Depois da nota: apuração e ajustes'];
+  var tr = document.getElementById('trilho'), dlg = document.getElementById('dlg'), di = document.getElementById('dlg-img'), dt = document.getElementById('dlg-t'), atual = 0;
+  function src(i){ return 'img/mapa-' + String(i+1).padStart(2,'0') + '.webp'; }
+  MAPAS.forEach(function(t, i){
+    var b = document.createElement('button'); b.type = 'button';
+    b.setAttribute('aria-label', 'Ampliar o mapa ' + (i+1) + ': ' + t);
+    b.innerHTML = '<img src="' + src(i) + '" width="1200" height="848" alt="Mapa mental ' + (i+1) + ': ' + t + '" loading="lazy"><span><i>' + (i+1) + '.</i>' + t + '</span>';
+    b.addEventListener('click', function(){ abre(i); });
+    tr.appendChild(b);
+  });
+  function abre(i){ atual = (i + MAPAS.length) % MAPAS.length; di.src = src(atual); di.alt = 'Mapa mental ' + (atual+1) + ': ' + MAPAS[atual]; dt.textContent = (atual+1) + ' de ' + MAPAS.length; if (!dlg.open) dlg.showModal(); }
+  document.getElementById('ant').onclick = function(){ abre(atual-1); };
+  document.getElementById('prox').onclick = function(){ abre(atual+1); };
+  document.getElementById('fechar').onclick = function(){ dlg.close(); };
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', function(e){ if (e.key === 'ArrowLeft') abre(atual-1); if (e.key === 'ArrowRight') abre(atual+1); });
+
+  // calculadora
+  var ano = 2027, nf = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = ($(id).value || '0').trim().replace(/\s/g,''); if (v.indexOf(',') >= 0) v = v.replace(/\./g,'').replace(',', '.'); var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function r2(v){ return Math.round((v + (v >= 0 ? 1e-9 : -1e-9)) * 100) / 100; }
+  function br(v){ return nf.format(r2(v)); }
+  function pc(v){ return (Math.round(v * 10000) / 10000).toLocaleString('pt-BR',{maximumFractionDigits:4}) + '%'; }
+  function calc(){
+    var op = num('valor') + num('frete') - num('desc');
+    var icms = r2(op * num('icms') / 100), iss = r2(op * num('iss') / 100);
+    var pis = 0; if (ano === 2026) pis = r2(op * num('pis') / 100) + r2(op * num('cofins') / 100);
+    var base = r2(op - icms - iss - pis);
+    var sel = $('red').value.split('|'), red = +sel[0], f = (100 - red) / 100;
+    var pCBS = (ano === 2026 ? 0.9 : num('ref') - 0.1) * f, pUF = (ano === 2026 ? 0.1 : 0.05) * f, pMun = (ano === 2026 ? 0 : 0.05) * f;
+    var vCBS = r2(base * pCBS / 100), vUF = r2(base * pUF / 100), vMun = r2(base * pMun / 100);
+    $('r-ano').textContent = ano; $('r-op').textContent = br(op); $('r-icms').textContent = br(icms); $('r-iss').textContent = br(iss); $('r-pc').textContent = br(pis);
+    $('r-base').textContent = br(base); $('r-pcbs').textContent = pc(pCBS); $('r-cbs').textContent = br(vCBS);
+    $('r-puf').textContent = pc(pUF); $('r-pmun').textContent = pc(pMun); $('r-ibs').textContent = br(vUF) + ' + ' + br(vMun);
+    $('r-tot').textContent = br(op + vCBS + vUF + vMun);
+    $('r-cst').textContent = 'CST ' + sel[1]; $('r-cct').textContent = 'cClassTrib ' + sel[2];
+    $('r-gred').textContent = red ? 'e o grupo de redução (gRed) com ' + red + '%' : '';
+  }
+  document.querySelectorAll('.anos button').forEach(function(b){
+    b.addEventListener('click', function(){
+      ano = +b.dataset.ano;
+      document.querySelectorAll('.anos button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('.so2026').forEach(function(x){ x.hidden = ano !== 2026; });
+      document.querySelectorAll('.so2027').forEach(function(x){ x.hidden = ano !== 2027; });
+      calc();
+    });
+  });
+  document.getElementById('form').addEventListener('input', calc);
+  document.getElementById('red').addEventListener('change', calc);
+  calc();
 })();
 </script>
 </body>
