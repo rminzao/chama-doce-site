@@ -9,8 +9,20 @@ velas.vicecorta.tech {
 		}
 	}
 	root * /site/repo
-	@private path /docker-compose.yml /Caddyfile /.git/* /README.md
+	@private path /docker-compose.yml /Caddyfile /.git/* /README.md /notacerta/*
 	respond @private 404
+	encode gzip
+	header /img/* Cache-Control "public, max-age=604800"
+	file_server
+}
+
+notacerta.vicecorta.tech {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	root * /site/repo/notacerta
 	encode gzip
 	header /img/* Cache-Control "public, max-age=604800"
 	file_server
