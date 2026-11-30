@@ -13,7 +13,7 @@
 <script>
   // ===== CONFIGURAÇÃO: troque aqui quando o checkout estiver pronto =====
   window.CHAMA = {
-    checkoutUrl: 'https://payment.ticto.app/O14414A4E', // checkout Ticto (oferta R$27)
+    checkoutUrl: 'https://pay.kiwify.com.br/S5GIXXh', // checkout Kiwify (oferta R$27 + 2 bumps)
     pixelId: '2197140987674239',       // Pixel Chama Doce - Velas
     preco: 27
   };
@@ -266,13 +266,11 @@ footer p{margin:0 0 8px}
 
 <script>
 (function(){
+  // Repassa UTMs/fbclid do anúncio para o checkout (a Kiwify lê da URL)
   var url = window.CHAMA.checkoutUrl;
-  document.querySelectorAll('.js-buy').forEach(function(a){
-    a.href = url;
-    a.addEventListener('click', function(){
-      // InitiateCheckout é disparado pela própria Ticto no checkout
-    });
-  });
+  var qs = location.search.replace(/^\?/, '');
+  if (qs) url += (url.indexOf('?') < 0 ? '?' : '&') + qs;
+  document.querySelectorAll('.js-buy').forEach(function(a){ a.href = url; });
   var st = document.getElementById('sticky'), hero = document.querySelector('.hero'), offer = document.getElementById('oferta');
   if ('IntersectionObserver' in window){
     var heroVis = true, offerVis = false;
@@ -282,7 +280,5 @@ footer p{margin:0 0 8px}
   }
 })();
 </script>
-<!-- Ticto Echo: repassa as UTMs do anúncio para o checkout -->
-<script src="https://echo.ticto.app/ticto-echo.min.js"></script>
 </body>
 </html>
