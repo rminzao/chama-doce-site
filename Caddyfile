@@ -16,12 +16,8 @@ velas.vicecorta.tech {
 	file_server
 }
 
-notacerta.vicecorta.tech {
-	tls {
-		issuer acme {
-			disable_http_challenge
-		}
-	}
+# TLS fica no nginx do host (certbot); aqui só HTTP na porta 80 do container (127.0.0.1:8082)
+http://notacerta.vicecorta.tech {
 	root * /site/repo/notacerta
 	encode gzip
 	header /img/* Cache-Control "public, max-age=604800"
