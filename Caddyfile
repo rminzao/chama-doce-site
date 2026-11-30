@@ -1,0 +1,17 @@
+{
+	admin off
+}
+
+velas.vicecorta.tech {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	root * /site/repo
+	@private path /docker-compose.yml /Caddyfile /.git/* /README.md
+	respond @private 404
+	encode gzip
+	header /img/* Cache-Control "public, max-age=604800"
+	file_server
+}

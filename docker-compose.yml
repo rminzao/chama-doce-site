@@ -1,0 +1,21 @@
+services:
+  code:
+    image: alpine/git
+    volumes:
+      - site:/site
+    entrypoint: ["sh", "-c", "rm -rf /site/repo && git clone --depth 1 https://github.com/rminzao/chama-doce-site /site/repo"]
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      code:
+        condition: service_completed_successfully
+    ports:
+      - "443:443"
+    volumes:
+      - site:/site:ro
+      - caddy_data:/data
+    command: ["caddy", "run", "--config", "/site/repo/Caddyfile", "--adapter", "caddyfile"]
+volumes:
+  site:
+  caddy_data:
