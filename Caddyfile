@@ -9,9 +9,30 @@ velas.vicecorta.tech {
 		}
 	}
 	root * /site/repo
-	@private path /docker-compose.yml /Caddyfile /.git/* /README.md
+	@private path /docker-compose.yml /Caddyfile /.git/* /README.md /painel/*
 	respond @private 404
 	encode gzip
 	header /img/* Cache-Control "public, max-age=604800"
 	file_server
+}
+
+painel.vicecorta.tech {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	encode gzip
+	handle /data.json {
+		root * /painel-data
+		header Cache-Control "no-store"
+		file_server
+	}
+	handle {
+		root * /site/repo/painel
+		@codigo path /fetch.mjs
+		respond @codigo 404
+		header Cache-Control "no-cache"
+		file_server
+	}
 }
