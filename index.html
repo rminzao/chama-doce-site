@@ -150,6 +150,8 @@ section{padding:56px 0}
 .gift p{color:#E9D6C4;font-size:15px;margin:6px 0 0}
 .gift.main{border-color:var(--butter)}
 .only37[hidden]{display:none!important}
+.see-all{display:inline-block;margin-top:10px;font-size:15px;color:var(--butter);text-decoration:underline;text-underline-offset:3px}
+html{scroll-behavior:smooth}
 .vids{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:16px;overflow-x:auto;margin-top:22px;padding-bottom:6px;scroll-snap-type:x mandatory}
 .vids figure{margin:0;scroll-snap-align:start}
 .vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--cocoa);display:block}
@@ -196,6 +198,7 @@ footer p{margin:0 0 8px}
     <div class="hero-cta">
       <a class="cta js-buy" href="#oferta"><span>Quero o receitário por R$ <span class="js-preco">19,90</span></span></a>
       <p class="fine">35 receitas + 6 bônus grátis no seu e-mail · Garantia de 7 dias</p>
+      <a class="see-all" href="#o-que-vem">Ver tudo o que vem no receitário ↓</a>
     </div>
   </div>
 </header>
@@ -302,7 +305,7 @@ footer p{margin:0 0 8px}
   </div>
 </section>
 
-<section class="gifts">
+<section class="gifts" id="o-que-vem">
   <div class="wrap">
     <div class="narrow">
       <h2>Junto com o receitário, você leva 6 bônus grátis</h2>
