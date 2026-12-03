@@ -281,5 +281,31 @@ footer p{margin:0 0 8px}
   }
 })();
 </script>
-</body>
+<!-- TIMER -->
+<div id="visit-timer" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff;color:#d00;text-align:center;font:700 20px/1.4 sans-serif;padding:6px">20:00</div>
+<div id="visit-timer" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#d00;color:#fff;text-align:center;font:700 16px/1.4 sans-serif;padding:8px">Tempo restante para essa oferta: 20:00</div>
+<script>
+(() => {
+  let remaining = 20 * 60;
+  const duration = 20 * 60 * 1000;
+  const key = 'visitTimerStartedAt';
+  let startedAt = Number(sessionStorage.getItem(key));
+  if (!startedAt || !Number.isFinite(startedAt)) {
+    startedAt = Date.now();
+    sessionStorage.setItem(key, String(startedAt));
+  }
+  const display = document.getElementById('visit-timer');
+  const update = () => {
+    const remaining = Math.max(0, Math.ceil((duration - (Date.now() - startedAt)) / 1000));
+    display.textContent = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
+    if (remaining > 0) remaining--;
+    display.textContent = `Tempo restante para essa oferta: ${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
+    if (remaining === 0) clearInterval(interval);
+  };
+  update();
+  setInterval(update, 1000);
+  const interval = setInterval(update, 1000);
+})();
+</script>
+<!-- /TIMER --></body>
 </html>
