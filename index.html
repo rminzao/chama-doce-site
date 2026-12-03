@@ -111,6 +111,27 @@ section{padding:56px 0}
 .xmas .in p{color:#E9D6C4}
 @media (min-width:880px){.xmas{grid-template-columns:1.1fr 1fr;align-items:center}.xmas img{height:100%;aspect-ratio:auto}}
 
+/* dor */
+.pain{background:#fff;border:1px solid #EFE2D1;border-radius:26px;padding:28px 24px}
+.pain ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.pain li{padding-left:34px;position:relative}
+.pain li::before{content:"✕";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--berry);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pain .fix{margin-top:18px;font-weight:700;color:var(--sage)}
+
+/* bônus grátis */
+.gifts{background:var(--cocoa);color:var(--milk);padding:56px 0}
+.gifts h2{color:var(--milk)}
+.gifts .sub{color:#E9D6C4;margin-top:10px}
+.glist{display:grid;gap:18px;margin-top:28px}
+.gift{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;background:var(--cocoa-2);border:1px solid rgba(243,201,105,.25);border-radius:20px;padding:14px}
+.gift img{width:118px;height:160px;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.gift img.wide{height:118px;object-position:center}
+.gift .tag{display:inline-block;background:var(--butter);color:var(--cocoa);font-weight:700;font-size:13px;letter-spacing:.04em;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.gift h3{color:var(--milk);font-size:20px}
+.gift p{color:#E9D6C4;font-size:15px;margin:6px 0 0}
+.gift.main{border-color:var(--butter)}
+@media (min-width:880px){.glist{grid-template-columns:1fr 1fr}}
+
 /* oferta */
 .offer{background:var(--cocoa);color:var(--milk);border-radius:30px;padding:34px 24px;text-align:center;position:relative}
 .offer h2{color:var(--milk)}
@@ -144,14 +165,45 @@ footer p{margin:0 0 8px}
     <div class="hero-photo"><img src="img/hero.webp" alt="Três velas comestíveis acesas: manteiga de ervas, mel e chocolate derretendo sobre uma tábua de madeira" width="1200" height="800" fetchpriority="high"></div>
     <div>
       <div class="brand">Chama Doce</div>
-      <h1>A vela que você acende e come</h1>
-      <p class="lead">35 receitas de velas comestíveis doces e salgadas. Você acende na mesa e, em minutos, ela derrete num molho para mergulhar o pão ou as frutas.</p>
+      <h1 id="h-title">A vela que você acende e come</h1>
+      <p class="lead" id="h-lead">35 receitas de velas comestíveis doces e salgadas. Você acende na mesa e, em minutos, ela derrete num molho para mergulhar o pão ou as frutas.</p>
       <a class="cta js-buy" href="#oferta">Quero o receitário por R$ 19,90</a>
-      <p class="fine">PDF com acesso imediato no seu e-mail · Garantia de 7 dias</p>
+      <p class="fine">PDF + 5 bônus grátis no seu e-mail · Garantia de 7 dias</p>
     </div>
   </div>
 </header>
+<script>
+(function(){
+  var A = {
+    dor: ['Sua ceia não precisa ser igual à do ano passado', 'Uma vela de manteiga temperada no meio da mesa. Você acende, ela derrete e vira um molho quente para mergulhar o pão. 35 receitas e 5 bônus grátis.'],
+    desejo: ['A vela que vira fondue na frente de todo mundo', 'Você acende no meio da mesa e, em minutos, ela derrete num molho quente para o pão, ou num fondue de chocolate para as frutas. 35 receitas e 5 bônus grátis.'],
+    objecao: ['Manteiga, tempero e um copo de papel', 'É só disso que você precisa para fazer uma vela que acende e se come. Passo a passo para quem nunca fez, e um guia para consertar se der errado. 35 receitas e 5 bônus grátis.'],
+    curiosidade: ['Essa vela é de manteiga. E você vai comer ela.', 'Você acende, ela derrete e vira um molho quente para passar o pão. Parece estranho, mas vira o assunto da mesa. 35 receitas e 5 bônus grátis.']
+  };
+  var a = (new URLSearchParams(location.search).get('a') || '').toLowerCase();
+  if (A[a]) {
+    document.getElementById('h-title').textContent = A[a][0];
+    document.getElementById('h-lead').textContent = A[a][1];
+    document.documentElement.setAttribute('data-angulo', a);
+  }
+})();
+</script>
 <svg class="drip" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path class="d" d="M0 0h1440v22c-38 0-44 30-70 30s-28-30-62-30c-30 0-30 58-62 58s-30-58-64-58c-40 0-44 18-86 18s-46-18-90-18c-36 0-38 44-70 44s-34-44-72-44c-44 0-48 26-92 26s-46-26-88-26c-34 0-36 64-70 64s-34-64-70-64c-44 0-48 20-90 20s-44-20-86-20c-36 0-38 38-70 38s-34-38-68-38c-40 0-46 28-88 28S52 22 0 22z"/></svg>
+
+<section style="padding-bottom:0">
+  <div class="wrap narrow">
+    <div class="pain">
+      <h2>Se você se reconhece em algum desses</h2>
+      <ul>
+        <li>Dia 24 e a mesa da ceia vai ser igual à do ano passado: mesma travessa, mesmo pão, ninguém nem tira foto.</li>
+        <li>O amigo secreto tem limite de valor e você não quer dar mais uma caixa de bombom.</li>
+        <li>Já tentou fazer uma vela vista na internet e ela afundou, rachou ou a chama ficou alta demais.</li>
+        <li>Dezembro é o mês das encomendas e você não tem nada diferente para oferecer.</li>
+      </ul>
+      <p class="fix">O receitário resolve os quatro: uma entrada que ninguém esquece, um presente barato e caprichado, o passo a passo para dar certo e um produto para vender.</p>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap how-wrap">
@@ -192,17 +244,30 @@ footer p{margin:0 0 8px}
         <li><b>Tabela de problemas e soluções:</b> temperos que afundam, chama alta, vela que racha</li>
         <li><b>Como servir, conservar e usar com segurança</b></li>
       </ul>
-      <h3 style="margin-top:30px">Bônus que vêm junto</h3>
-      <div class="bonus">
-        <div class="bn"><div class="ic">✎</div><div><b>Etiquetas para presente</b><small>Para imprimir, com campo de sabor, ingredientes e validade</small></div></div>
-        <div class="bn"><div class="ic">✆</div><div><b>Guia de venda por encomenda</b><small>Cardápio, mensagens prontas de WhatsApp e cronograma de dezembro</small></div></div>
-        <div class="bn"><div class="ic">◉</div><div><b>Guia de fotos e vídeos com o celular</b><small>Luz, ângulo e o vídeo do derretimento</small></div></div>
-      </div>
+</div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
+<section class="gifts">
+  <div class="wrap">
+    <div class="narrow">
+      <h2>Junto com o receitário, você leva 5 bônus grátis</h2>
+      <p class="sub">Tudo chega no mesmo e-mail, logo depois do pagamento. Você não paga nada a mais por eles.</p>
+    </div>
+    <div class="glist">
+      <div class="gift main"><img src="img/bonus/receitario.webp" alt="Capa do Receitário Chama Doce" loading="lazy" decoding="async"><div><span class="tag">O RECEITÁRIO</span><h3>35 receitas de velas comestíveis</h3><p>Doces e salgadas, com as 3 bases, o pavio certo e a validade de cada uma.</p></div></div>
+      <div class="gift"><img class="wide" src="img/bonus/b1.webp" alt="Vídeo-aula da vela de chocolate" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 1</span><h3>5 vídeo-aulas passo a passo</h3><p>Alho e ervas, chocolate que vira fondue, chocolate branco com morango, canela e mel, e o centro de mesa no pão.</p></div></div>
+      <div class="gift"><img src="img/bonus/b2.webp" alt="Capa do bônus Deu errado? Conserta assim" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 2</span><h3>Deu errado? Conserta assim</h3><p>Os 12 problemas mais comuns, como tempero que afunda e chama alta, e como resolver cada um.</p></div></div>
+      <div class="gift"><img src="img/bonus/b3.webp" alt="Capa do bônus Embalagens e Etiquetas" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 3</span><h3>Embalagens e etiquetas para presente</h3><p>Materiais baratos, 4 montagens de embalagem e etiquetas prontas para imprimir.</p></div></div>
+      <div class="gift"><img src="img/bonus/b4.webp" alt="Capa do bônus Calendário de Datas" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 4</span><h3>Calendário de datas</h3><p>Que vela fazer em cada mês do ano, para nunca ficar sem motivo para fazer ou vender.</p></div></div>
+      <div class="gift"><img src="img/bonus/b5.webp" alt="Capa do bônus Kit pra Vender" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 5</span><h3>Kit pra vender, com planilha</h3><p>Como calcular o preço, onde vender, respostas prontas para o WhatsApp e a planilha de custos e encomendas.</p></div></div>
+    </div>
+    <div style="text-align:center;margin-top:30px"><a class="cta js-buy" href="#oferta">Quero o receitário e os 5 bônus</a></div>
+  </div>
+</section>
+
+<section>
   <div class="wrap">
     <h2 class="narrow" style="margin:0">Para a ceia, para presentear, para vender</h2>
     <div class="uses">
@@ -218,7 +283,7 @@ footer p{margin:0 0 8px}
     <div class="xmas">
       <img src="img/natal.webp" alt="Velas de Natal comestíveis: árvore de ervas, boneco de neve de chocolate branco e rena de chocolate"  width="1100" height="733" loading="lazy" decoding="async">
       <div class="in"><h2 style="color:var(--milk)">Quer ir além no Natal?</h2>
-        <p style="margin-top:12px">Na hora da compra você pode incluir o <b>Pack Velas de Natal</b>: árvore de ervas, boneco de neve, rena, Papai Noel, guirlanda e mais 3 modelos, com cronograma da ceia e etiquetas temáticas. É opcional.</p></div>
+        <p style="margin-top:12px">Na hora da compra você pode incluir o <b>Pack Velas de Natal e Ano Novo</b> por mais R$ 9,90: 13 modelos, como árvore de ervas, boneco de neve, rena, relógio da virada e taça dourada, com etiquetas temáticas. É opcional.</p></div>
     </div>
   </div>
 </section>
@@ -231,10 +296,12 @@ footer p{margin:0 0 8px}
       <div class="price"><small>R$</small>19,90</div>
       <ul class="check">
         <li>35 receitas de velas comestíveis (PDF)</li>
-        <li>As 3 bases, o pavio e o guia de problemas e soluções</li>
-        <li>Bônus: etiquetas para presente</li>
-        <li>Bônus: guia de venda por encomenda</li>
-        <li>Bônus: guia de fotos e vídeos com o celular</li>
+        <li>As 3 bases, o pavio e a tabela de problemas e soluções</li>
+        <li>Bônus grátis: 5 vídeo-aulas passo a passo</li>
+        <li>Bônus grátis: Deu errado? Conserta assim</li>
+        <li>Bônus grátis: embalagens e etiquetas para presente</li>
+        <li>Bônus grátis: calendário de datas</li>
+        <li>Bônus grátis: kit pra vender, com planilha</li>
       </ul>
       <a class="cta js-buy" href="#oferta">Comprar agora por R$ 19,90</a>
       <p class="pay">Pix ou cartão · Acesso imediato</p>
@@ -246,7 +313,7 @@ footer p{margin:0 0 8px}
 <section style="padding-top:0">
   <div class="wrap narrow">
     <h2 style="margin-bottom:12px">Perguntas frequentes</h2>
-    <details><summary>É um curso em vídeo?</summary><p>Não. É um receitário em PDF, com fotos e passo a passo, para ler no celular ou imprimir.</p></details>
+    <details><summary>Tem vídeo ou é só PDF?</summary><p>Os dois. O receitário é um PDF com fotos e passo a passo, para ler no celular ou imprimir. E de bônus vêm 5 vídeo-aulas mostrando as receitas sendo feitas.</p></details>
     <details><summary>Como eu recebo?</summary><p>Assim que o pagamento é aprovado, o link para baixar chega no seu e-mail. No Pix, costuma ser na hora.</p></details>
     <details><summary>Preciso ter experiência na cozinha?</summary><p>Não. Se você consegue misturar manteiga com tempero e encher um copo, consegue fazer. As bases são explicadas passo a passo.</p></details>
     <details><summary>O pavio é comestível?</summary><p>O pavio é a única parte que não se come. O receitário ensina a usar barbante 100% algodão cru ou pavio de cânhamo próprio para alimentos, e a retirar antes de comer o fundo.</p></details>
