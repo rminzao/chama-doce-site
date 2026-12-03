@@ -150,6 +150,10 @@ section{padding:56px 0}
 .gift p{color:#E9D6C4;font-size:15px;margin:6px 0 0}
 .gift.main{border-color:var(--butter)}
 .only37[hidden]{display:none!important}
+.vids{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:16px;overflow-x:auto;margin-top:22px;padding-bottom:6px;scroll-snap-type:x mandatory}
+.vids figure{margin:0;scroll-snap-align:start}
+.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--cocoa);display:block}
+.vids figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 @media (min-width:880px){.glist{grid-template-columns:1fr 1fr}}
 
 /* oferta */
@@ -241,6 +245,20 @@ footer p{margin:0 0 8px}
       </div>
     </div>
     <div class="how-photo" style="margin-top:28px"><img src="img/presente.webp" alt="Vela de chocolate embalada numa caixinha de presente com laço e etiqueta"  width="800" height="800" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="narrow">
+      <h2>Veja na prática</h2>
+      <p style="margin-top:10px;color:var(--soft)">Três vídeos curtos com o passo a passo. Eles também ficam na sua área de membros depois da compra.</p>
+    </div>
+    <div class="vids">
+      <figure><video src="videos/chocolate-derretendo.mp4" poster="videos/chocolate-derretendo.jpg" controls playsinline preload="none"></video><figcaption>Derretendo o chocolate em banho-maria</figcaption></figure>
+      <figure><video src="videos/tutorial-vela-salgada.mp4" poster="videos/tutorial-vela-salgada.jpg" controls playsinline preload="none"></video><figcaption>Vela salgada de manteiga, do fogão à mesa</figcaption></figure>
+      <figure><video src="videos/vela-no-pao.mp4" poster="videos/vela-no-pao.jpg" controls playsinline preload="none"></video><figcaption>Vela no pão italiano, montada na tábua</figcaption></figure>
+    </div>
   </div>
 </section>
 
