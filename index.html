@@ -8,16 +8,23 @@
 <meta property="og:title" content="A vela que você acende e come">
 <meta property="og:description" content="35 receitas de velas comestíveis doces e salgadas. Para a ceia, para presentear e para vender por encomenda.">
 <meta property="og:image" content="img/hero.webp">
-<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/vsl-poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <script>
   // ===== CONFIGURAÇÃO: troque aqui quando o checkout estiver pronto =====
   window.CHAMA = {
-    checkoutUrl: 'https://pay.kiwify.com.br/S5GIXXh', // checkout Kiwify (oferta R$19,90 + 1 bump; upsell em obrigado.html)
+    checkoutUrl: 'https://pay.kiwify.com.br/S5GIXXh', // checkout Kiwify (oferta R$19,90 + 2 bumps; upsell em obrigado.html)
     pixelId: '2197140987674239',       // Pixel Chama Doce - Velas
-    preco: 19.90
+    preco: 19.90,
+    precoTxt: '19,90'
   };
+  // Teste de preço: ?v=37 usa a oferta de R$37 da Kiwify (mesma página, mesmo produto)
+  if (new URLSearchParams(location.search).get('v') === '37') {
+    window.CHAMA.checkoutUrl = 'https://pay.kiwify.com.br/ETuCS3k';
+    window.CHAMA.preco = 37;
+    window.CHAMA.precoTxt = '37';
+  }
 </script>
 <!-- Meta Pixel (não dispara em pré-visualização) -->
 <script>
@@ -60,9 +67,15 @@ a{color:inherit}
 .cta:hover{transform:translateY(-1px)}
 .cta:active{transform:translateY(3px);box-shadow:0 5px 0 -4px var(--butter-d)}
 .fine{font-size:14px;color:#CDB7A5;margin-top:12px}
+.hero .hero-txt h1{font-size:clamp(34px,8.4vw,58px)}
+.vsl{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16;max-height:72vh;margin:0 auto;width:100%;max-width:400px;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.vsl video{width:100%;height:100%;object-fit:cover;display:block}
+.vsl-sound{position:absolute;right:12px;bottom:12px;background:rgba(42,23,16,.82);color:#fff;border:1px solid rgba(243,201,105,.5);border-radius:999px;padding:8px 14px;font:600 14px var(--sans);cursor:pointer}
+.hero-grid{grid-template-areas:"txt" "vsl" "cta"}
+.hero-txt{grid-area:txt}.vsl{grid-area:vsl}.hero-cta{grid-area:cta}
 @media (min-width:880px){
-  .hero-grid{grid-template-columns:1.05fr 1fr;align-items:center;padding-top:40px}
-  .hero-photo{order:2;aspect-ratio:4/5}
+  .hero-grid{grid-template-columns:1.1fr 1fr;grid-template-areas:"txt vsl" "cta vsl";align-items:center;padding-top:40px}
+  .hero-cta{align-self:start}
 }
 
 /* drip: o elemento marcante */
@@ -79,6 +92,11 @@ section{padding:56px 0}
 .how-step b{display:block;font-family:var(--serif);font-size:20px;margin-bottom:2px}
 .dot{width:44px;height:44px;border-radius:50%;background:var(--cocoa);color:var(--butter);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:20px}
 .how-photo{border-radius:20px;overflow:hidden;aspect-ratio:1}
+.how-photo img{width:100%;height:100%;object-fit:cover}
+.open{background:#fff;border:1px solid #EFE2D1;border-radius:26px;padding:28px 24px}
+.open p{color:var(--soft)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.list li{background:var(--milk);border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px}
 @media (min-width:880px){.how-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
 
 /* linhas de sabor */
@@ -162,19 +180,23 @@ footer p{margin:0 0 8px}
 
 <header class="hero">
   <div class="wrap hero-grid">
-    <div class="hero-photo"><img src="img/hero.webp" alt="Três velas comestíveis acesas: manteiga de ervas, mel e chocolate derretendo sobre uma tábua de madeira" width="1200" height="800" fetchpriority="high"></div>
-    <div>
+    <div class="hero-txt">
       <div class="brand">Chama Doce</div>
-      <h1 id="h-title">A vela que você acende e come</h1>
-      <p class="lead" id="h-lead">35 receitas de velas comestíveis doces e salgadas. Você acende na mesa e, em minutos, ela derrete num molho para mergulhar o pão ou as frutas.</p>
-      <a class="cta js-buy" href="#oferta">Quero o receitário por R$ 19,90</a>
-      <p class="fine">PDF + 5 bônus grátis no seu e-mail · Garantia de 7 dias</p>
+      <h1 id="h-title">O presente de amigo secreto que ninguém vai adivinhar que você fez</h1>
+      <p class="lead" id="h-lead">Uma vela de chocolate que quem ganha acende e come com morango. Você faz em casa, coloca na caixinha com etiqueta e entrega um presente com cara de loja.</p>
+    </div>
+    <div class="vsl"><video id="vsl" src="img/vsl.mp4" poster="img/vsl-poster.jpg" playsinline muted loop autoplay preload="metadata" aria-label="Vídeo: vela de chocolate na caixinha de presente, acesa e comida com morango"></video>
+      <button type="button" class="vsl-sound" id="vsl-sound">🔊 Ouvir</button></div>
+    <div class="hero-cta">
+      <a class="cta js-buy" href="#oferta"><span>Quero o receitário por R$ <span class="js-preco">19,90</span></span></a>
+      <p class="fine">35 receitas + 5 bônus grátis no seu e-mail · Garantia de 7 dias</p>
     </div>
   </div>
 </header>
 <script>
 (function(){
   var A = {
+    geral: ['A vela que você acende e come', '35 receitas de velas comestíveis doces e salgadas. Você acende na mesa e, em minutos, ela derrete num molho para mergulhar o pão ou as frutas.'],
     dor: ['Sua ceia não precisa ser igual à do ano passado', 'Uma vela de manteiga temperada no meio da mesa. Você acende, ela derrete e vira um molho quente para mergulhar o pão. 35 receitas e 5 bônus grátis.'],
     desejo: ['A vela que vira fondue na frente de todo mundo', 'Você acende no meio da mesa e, em minutos, ela derrete num molho quente para o pão, ou num fondue de chocolate para as frutas. 35 receitas e 5 bônus grátis.'],
     objecao: ['Manteiga, tempero e um copo de papel', 'É só disso que você precisa para fazer uma vela que acende e se come. Passo a passo para quem nunca fez, e um guia para consertar se der errado. 35 receitas e 5 bônus grátis.'],
@@ -193,14 +215,14 @@ footer p{margin:0 0 8px}
 <section style="padding-bottom:0">
   <div class="wrap narrow">
     <div class="pain">
-      <h2>Se você se reconhece em algum desses</h2>
+      <h2>Todo fim de ano é a mesma coisa</h2>
       <ul>
-        <li>Dia 24 e a mesa da ceia vai ser igual à do ano passado: mesma travessa, mesmo pão, ninguém nem tira foto.</li>
-        <li>O amigo secreto tem limite de valor e você não quer dar mais uma caixa de bombom.</li>
+        <li>O amigo secreto tem limite de valor e você não quer dar mais uma caixa de bombom que vai parar na gaveta.</li>
+        <li>Tem a professora, a sogra, os colegas da firma, a vizinha… e presente comprado para todo mundo pesa no bolso.</li>
+        <li>Você queria dar algo feito por você, mas com cara de loja, não de “fiz em casa”.</li>
         <li>Já tentou fazer uma vela vista na internet e ela afundou, rachou ou a chama ficou alta demais.</li>
-        <li>Dezembro é o mês das encomendas e você não tem nada diferente para oferecer.</li>
       </ul>
-      <p class="fix">O receitário resolve os quatro: uma entrada que ninguém esquece, um presente barato e caprichado, o passo a passo para dar certo e um produto para vender.</p>
+      <p class="fix">Com o receitário você faz uma fornada numa tarde, embala na caixinha com etiqueta e resolve a lista inteira de presentes.</p>
     </div>
   </div>
 </section>
@@ -208,15 +230,26 @@ footer p{margin:0 0 8px}
 <section>
   <div class="wrap how-wrap">
     <div>
-      <h2>Mais simples do que parece</h2>
-      <p style="margin-top:12px;color:var(--soft)">Não precisa de forma especial nem de experiência em confeitaria. A base é manteiga temperada ou chocolate, e o pavio é de barbante de algodão.</p>
+      <h2>Do fogão à caixinha em uma tarde</h2>
+      <p style="margin-top:12px;color:var(--soft)">Não precisa de forma especial nem de experiência em confeitaria. A base é chocolate (ou manteiga temperada, para as salgadas) e o pavio é de barbante de algodão.</p>
       <div class="how">
-        <div class="how-step"><div class="dot">1</div><div><b>Mistura e enche o copo</b>Manteiga com alho e ervas, ou chocolate derretido, num copo de papel com o pavio no meio.</div></div>
-        <div class="how-step"><div class="dot">2</div><div><b>Leva para gelar</b>Uma hora no freezer e ela está firme. É só rasgar o copo.</div></div>
-        <div class="how-step"><div class="dot">3</div><div><b>Acende na mesa</b>Em 5 minutos o topo vira molho quente. Todo mundo vai querer filmar.</div></div>
+        <div class="how-step"><div class="dot">1</div><div><b>Derrete e enche o copo</b>Chocolate derretido num copo de papel, com o pavio no meio.</div></div>
+        <div class="how-step"><div class="dot">2</div><div><b>Gela e desenforma</b>Uma hora no freezer e ela está firme. É só rasgar o copo.</div></div>
+        <div class="how-step"><div class="dot">3</div><div><b>Embala e etiqueta</b>Caixinha, laço e a etiqueta pronta para imprimir, que vem no bônus. Pronto para entregar.</div></div>
       </div>
     </div>
-    <div class="how-photo" style="margin-top:28px"><img src="img/passo.webp" alt="Mãos despejando manteiga de ervas num copo de papel com pavio de algodão"  width="800" height="800" loading="lazy" decoding="async"></div>
+    <div class="how-photo" style="margin-top:28px"><img src="img/presente.webp" alt="Vela de chocolate embalada numa caixinha de presente com laço e etiqueta"  width="800" height="800" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap narrow">
+    <div class="open">
+      <h2>Agora imagine a pessoa abrindo a sua caixa</h2>
+      <p style="margin-top:12px">Ela tira o laço, vê uma vela de chocolate e acha que é só decoração. Aí você conta: acende, espera derreter e come com morango. É o presente que todo mundo comenta na troca.</p>
+      <p>E como sai uma fornada de cada vez, dá para resolver a lista inteira:</p>
+      <ul class="list"><li>Amigo secreto da firma</li><li>Professora</li><li>Sogra</li><li>Colegas</li><li>Vizinhos</li><li>Lembrancinha da ceia</li></ul>
+    </div>
   </div>
 </section>
 
@@ -269,10 +302,10 @@ footer p{margin:0 0 8px}
 
 <section>
   <div class="wrap">
-    <h2 class="narrow" style="margin:0">Para a ceia, para presentear, para vender</h2>
+    <h2 class="narrow" style="margin:0">Para presentear, para a ceia, para vender</h2>
     <div class="uses">
-      <div class="use"><img src="img/salgadas.webp" alt="" loading="lazy" decoding="async"><div><h3>Na mesa da ceia</h3><p style="color:var(--soft);margin:6px 0 0">Um centro de mesa que vira entrada. Ninguém esquece.</p></div></div>
       <div class="use"><img src="img/presente.webp" alt="" loading="lazy" decoding="async"><div><h3>De presente</h3><p style="color:var(--soft);margin:6px 0 0">Na caixinha com etiqueta, para o amigo secreto, a professora, a sogra.</p></div></div>
+      <div class="use"><img src="img/salgadas.webp" alt="" loading="lazy" decoding="async"><div><h3>Na mesa da ceia</h3><p style="color:var(--soft);margin:6px 0 0">Um centro de mesa que vira entrada. Ninguém esquece.</p></div></div>
       <div class="use"><img src="img/encomendas.webp" alt="" loading="lazy" decoding="async"><div><h3>Por encomenda</h3><p style="color:var(--soft);margin:6px 0 0">Ingredientes de mercado e embalagem simples. O guia mostra como montar o cardápio.</p></div></div>
     </div>
   </div>
@@ -283,7 +316,7 @@ footer p{margin:0 0 8px}
     <div class="xmas">
       <img src="img/natal.webp" alt="Velas de Natal comestíveis: árvore de ervas, boneco de neve de chocolate branco e rena de chocolate"  width="1100" height="733" loading="lazy" decoding="async">
       <div class="in"><h2 style="color:var(--milk)">Quer ir além no Natal?</h2>
-        <p style="margin-top:12px">Na hora da compra você pode incluir o <b>Pack Velas de Natal e Ano Novo</b> por mais R$ 9,90: 13 modelos, como árvore de ervas, boneco de neve, rena, relógio da virada e taça dourada, com etiquetas temáticas. É opcional.</p></div>
+        <p style="margin-top:12px">Na hora da compra você pode incluir o <b>Pack Velas de Natal e Ano Novo</b> por mais R$ 9,90: 13 modelos, como árvore de ervas, boneco de neve, rena, relógio da virada e taça dourada, com etiquetas temáticas. E também a <b>Ceia de Natal Doce</b>, com 20 sobremesas, por R$ 17. Os dois são opcionais.</p></div>
     </div>
   </div>
 </section>
@@ -293,7 +326,7 @@ footer p{margin:0 0 8px}
     <div class="offer">
       <h2>Receitário Chama Doce</h2>
       <p style="color:#E9D6C4;margin-top:8px">Pagamento único. Você recebe tudo no e-mail.</p>
-      <div class="price"><small>R$</small>19,90</div>
+      <div class="price"><small>R$</small><span class="js-preco">19,90</span></div>
       <ul class="check">
         <li>35 receitas de velas comestíveis (PDF)</li>
         <li>As 3 bases, o pavio e a tabela de problemas e soluções</li>
@@ -303,7 +336,7 @@ footer p{margin:0 0 8px}
         <li>Bônus grátis: calendário de datas</li>
         <li>Bônus grátis: kit pra vender, com planilha</li>
       </ul>
-      <a class="cta js-buy" href="#oferta">Comprar agora por R$ 19,90</a>
+      <a class="cta js-buy" href="#oferta"><span>Comprar agora por R$ <span class="js-preco">19,90</span></span></a>
       <p class="pay">Pix ou cartão · Acesso imediato</p>
       <div class="guar"><div class="seal">7</div><div><b>Garantia de 7 dias.</b> Se não gostar, peça o reembolso dentro de 7 dias após a compra e devolvemos todo o valor.</div></div>
     </div>
@@ -314,6 +347,7 @@ footer p{margin:0 0 8px}
   <div class="wrap narrow">
     <h2 style="margin-bottom:12px">Perguntas frequentes</h2>
     <details><summary>Tem vídeo ou é só PDF?</summary><p>Os dois. O receitário é um PDF com fotos e passo a passo, para ler no celular ou imprimir. E de bônus vêm 5 vídeo-aulas mostrando as receitas sendo feitas.</p></details>
+    <details><summary>Dá tempo de fazer até o amigo secreto?</summary><p>Dá. A vela fica firme com uma hora no freezer, e as de chocolate duram até 20 dias. Dá para fazer a fornada no fim de semana e entregar na semana da troca.</p></details>
     <details><summary>Como eu recebo?</summary><p>Assim que o pagamento é aprovado, o link para baixar chega no seu e-mail. No Pix, costuma ser na hora.</p></details>
     <details><summary>Preciso ter experiência na cozinha?</summary><p>Não. Se você consegue misturar manteiga com tempero e encher um copo, consegue fazer. As bases são explicadas passo a passo.</p></details>
     <details><summary>O pavio é comestível?</summary><p>O pavio é a única parte que não se come. O receitário ensina a usar barbante 100% algodão cru ou pavio de cânhamo próprio para alimentos, e a retirar antes de comer o fundo.</p></details>
@@ -330,11 +364,15 @@ footer p{margin:0 0 8px}
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="cta js-buy" href="#oferta">Quero o receitário por R$ 19,90</a></div>
+<div class="sticky" id="sticky"><a class="cta js-buy" href="#oferta"><span>Quero o receitário por R$ <span class="js-preco">19,90</span></span></a></div>
 
 <script>
 (function(){
   // Repassa UTMs/fbclid do anúncio para o checkout (a Kiwify lê da URL)
+  document.querySelectorAll('.js-preco').forEach(function(e){ e.textContent = window.CHAMA.precoTxt; });
+  var bar = document.querySelector('.bar'); if (bar && window.CHAMA.precoTxt !== '19,90') bar.textContent = bar.textContent.replace('19,90', window.CHAMA.precoTxt);
+  var v = document.getElementById('vsl'), sb = document.getElementById('vsl-sound');
+  if (v && sb) sb.addEventListener('click', function(){ v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); } sb.textContent = v.muted ? '🔊 Ouvir' : '🔇 Silenciar'; });
   var url = window.CHAMA.checkoutUrl;
   var qs = location.search.replace(/^\?/, '');
   if (qs) url += (url.indexOf('?') < 0 ? '?' : '&') + qs;
