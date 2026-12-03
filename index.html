@@ -24,6 +24,7 @@
     window.CHAMA.checkoutUrl = 'https://pay.kiwify.com.br/ETuCS3k';
     window.CHAMA.preco = 37;
     window.CHAMA.precoTxt = '37';
+    document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.only37').forEach(function(e){e.hidden=false})});
   }
 </script>
 <!-- Meta Pixel (não dispara em pré-visualização) -->
@@ -148,6 +149,7 @@ section{padding:56px 0}
 .gift h3{color:var(--milk);font-size:20px}
 .gift p{color:#E9D6C4;font-size:15px;margin:6px 0 0}
 .gift.main{border-color:var(--butter)}
+.only37[hidden]{display:none!important}
 @media (min-width:880px){.glist{grid-template-columns:1fr 1fr}}
 
 /* oferta */
@@ -189,7 +191,7 @@ footer p{margin:0 0 8px}
       <button type="button" class="vsl-sound" id="vsl-sound">🔊 Ouvir</button></div>
     <div class="hero-cta">
       <a class="cta js-buy" href="#oferta"><span>Quero o receitário por R$ <span class="js-preco">19,90</span></span></a>
-      <p class="fine">35 receitas + 5 bônus grátis no seu e-mail · Garantia de 7 dias</p>
+      <p class="fine">35 receitas + 6 bônus grátis no seu e-mail · Garantia de 7 dias</p>
     </div>
   </div>
 </header>
@@ -197,10 +199,10 @@ footer p{margin:0 0 8px}
 (function(){
   var A = {
     geral: ['A vela que você acende e come', '35 receitas de velas comestíveis doces e salgadas. Você acende na mesa e, em minutos, ela derrete num molho para mergulhar o pão ou as frutas.'],
-    dor: ['Sua ceia não precisa ser igual à do ano passado', 'Uma vela de manteiga temperada no meio da mesa. Você acende, ela derrete e vira um molho quente para mergulhar o pão. 35 receitas e 5 bônus grátis.'],
-    desejo: ['A vela que vira fondue na frente de todo mundo', 'Você acende no meio da mesa e, em minutos, ela derrete num molho quente para o pão, ou num fondue de chocolate para as frutas. 35 receitas e 5 bônus grátis.'],
-    objecao: ['Manteiga, tempero e um copo de papel', 'É só disso que você precisa para fazer uma vela que acende e se come. Passo a passo para quem nunca fez, e um guia para consertar se der errado. 35 receitas e 5 bônus grátis.'],
-    curiosidade: ['Essa vela é de manteiga. E você vai comer ela.', 'Você acende, ela derrete e vira um molho quente para passar o pão. Parece estranho, mas vira o assunto da mesa. 35 receitas e 5 bônus grátis.']
+    dor: ['Sua ceia não precisa ser igual à do ano passado', 'Uma vela de manteiga temperada no meio da mesa. Você acende, ela derrete e vira um molho quente para mergulhar o pão. 35 receitas e 6 bônus grátis.'],
+    desejo: ['A vela que vira fondue na frente de todo mundo', 'Você acende no meio da mesa e, em minutos, ela derrete num molho quente para o pão, ou num fondue de chocolate para as frutas. 35 receitas e 6 bônus grátis.'],
+    objecao: ['Manteiga, tempero e um copo de papel', 'É só disso que você precisa para fazer uma vela que acende e se come. Passo a passo para quem nunca fez, e um guia para consertar se der errado. 35 receitas e 6 bônus grátis.'],
+    curiosidade: ['Essa vela é de manteiga. E você vai comer ela.', 'Você acende, ela derrete e vira um molho quente para passar o pão. Parece estranho, mas vira o assunto da mesa. 35 receitas e 6 bônus grátis.']
   };
   var a = (new URLSearchParams(location.search).get('a') || '').toLowerCase();
   if (A[a]) {
@@ -285,7 +287,7 @@ footer p{margin:0 0 8px}
 <section class="gifts">
   <div class="wrap">
     <div class="narrow">
-      <h2>Junto com o receitário, você leva 5 bônus grátis</h2>
+      <h2>Junto com o receitário, você leva 6 bônus grátis</h2>
       <p class="sub">Tudo chega no mesmo e-mail, logo depois do pagamento. Você não paga nada a mais por eles.</p>
     </div>
     <div class="glist">
@@ -295,8 +297,10 @@ footer p{margin:0 0 8px}
       <div class="gift"><img src="img/bonus/b3.webp" alt="Capa do bônus Embalagens e Etiquetas" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 3</span><h3>Embalagens e etiquetas para presente</h3><p>Materiais baratos, 4 montagens de embalagem e etiquetas prontas para imprimir.</p></div></div>
       <div class="gift"><img src="img/bonus/b4.webp" alt="Capa do bônus Calendário de Datas" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 4</span><h3>Calendário de datas</h3><p>Que vela fazer em cada mês do ano, para nunca ficar sem motivo para fazer ou vender.</p></div></div>
       <div class="gift"><img src="img/bonus/b5.webp" alt="Capa do bônus Kit pra Vender" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 5</span><h3>Kit pra vender, com planilha</h3><p>Como calcular o preço, onde vender, respostas prontas para o WhatsApp e a planilha de custos e encomendas.</p></div></div>
+      <div class="gift"><img src="img/bonus/b6.webp" alt="Capa do bônus Onde Comprar Tudo" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 6</span><h3>Onde comprar tudo</h3><p>O que comprar, onde achar e o que digitar na busca: pavio, ingredientes, formas e embalagens, com a lista do primeiro lote.</p></div></div>
+      <div class="gift only37" hidden><img src="img/bonus/kit.webp" alt="Capa do Kit Amigo Secreto" loading="lazy" decoding="async"><div><span class="tag">SÓ NESTA OFERTA</span><h3>Kit Amigo Secreto</h3><p>Etiquetas, cartões de mensagem, cinta e molde de caixinha para imprimir. Sua vela vira presente pronto.</p></div></div>
     </div>
-    <div style="text-align:center;margin-top:30px"><a class="cta js-buy" href="#oferta">Quero o receitário e os 5 bônus</a></div>
+    <div style="text-align:center;margin-top:30px"><a class="cta js-buy" href="#oferta">Quero o receitário e os 6 bônus</a></div>
   </div>
 </section>
 
@@ -316,7 +320,7 @@ footer p{margin:0 0 8px}
     <div class="xmas">
       <img src="img/natal.webp" alt="Velas de Natal comestíveis: árvore de ervas, boneco de neve de chocolate branco e rena de chocolate"  width="1100" height="733" loading="lazy" decoding="async">
       <div class="in"><h2 style="color:var(--milk)">Quer ir além no Natal?</h2>
-        <p style="margin-top:12px">Na hora da compra você pode incluir o <b>Pack Velas de Natal e Ano Novo</b> por mais R$ 9,90: 13 modelos, como árvore de ervas, boneco de neve, rena, relógio da virada e taça dourada, com etiquetas temáticas. E também a <b>Ceia de Natal Doce</b>, com 20 sobremesas, por R$ 17. Os dois são opcionais.</p></div>
+        <p style="margin-top:12px">Na hora da compra você pode incluir o <b>Pack Velas de Natal e Ano Novo</b> por mais R$ 9,90: 13 modelos, como árvore de ervas, boneco de neve, rena, relógio da virada e taça dourada, com etiquetas temáticas. E também a <b>Ceia de Natal Doce</b>, com 20 sobremesas, por R$ 17, as <b>Velas Coloridas</b>, as <b>Mini Velas para Lembrancinha</b> e as <b>Velas de Boteco & Churrasco</b>. Tudo opcional.</p></div>
     </div>
   </div>
 </section>
@@ -335,6 +339,8 @@ footer p{margin:0 0 8px}
         <li>Bônus grátis: embalagens e etiquetas para presente</li>
         <li>Bônus grátis: calendário de datas</li>
         <li>Bônus grátis: kit pra vender, com planilha</li>
+        <li>Bônus grátis: onde comprar tudo</li>
+        <li class="only37" hidden>Kit Amigo Secreto: etiquetas, cartões e molde de caixinha</li>
       </ul>
       <a class="cta js-buy" href="#oferta"><span>Comprar agora por R$ <span class="js-preco">19,90</span></span></a>
       <p class="pay">Pix ou cartão · Acesso imediato</p>
