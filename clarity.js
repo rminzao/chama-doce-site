@@ -3,6 +3,7 @@
  * Uso: <script src="clarity.js" data-pagina="vendas" defer></script>
  * Eventos: pagina_<nome>, viu_bonus, viu_preco, clicou_comprar, ligou_som_vsl, assistiu_video_pratica
  * Tags: pagina, variante (19,90 ou 37), utm_*, origem, botao_comprar
+ * viu_preco e clicou_comprar também vão para o painel (contador por anúncio, sem cookie nem dado pessoal).
  */
 (function () {
   if (/claude|localhost|127\.0\.0\.1/.test(location.hostname)) return; // não grava pré-visualização
@@ -29,11 +30,17 @@
 
   if (pagina !== 'vendas') return;
 
+  var PAINEL = 'https://painel.vicecorta.tech/api/eventos';
   var feitos = {};
   function evento(nome) {
     if (feitos[nome]) return; // cada evento conta uma vez por visita
     feitos[nome] = true;
     clarity('event', nome);
+    if ((nome === 'viu_preco' || nome === 'clicou_comprar') && navigator.sendBeacon) {
+      try {
+        navigator.sendBeacon(PAINEL, JSON.stringify({ evento: nome, utm_content: q.get('utm_content'), utm_term: q.get('utm_term') }));
+      } catch (e) { /* o painel fora do ar não atrapalha a página */ }
+    }
   }
 
   function iniciar() {
