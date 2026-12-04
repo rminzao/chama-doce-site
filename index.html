@@ -155,6 +155,16 @@ section{padding:56px 0}
 .gift h3{color:var(--milk);font-size:20px}
 .gift p{color:#E9D6C4;font-size:15px;margin:6px 0 0}
 .gift.main{border-color:var(--butter)}
+@media (max-width:879px){
+  .glist{grid-template-columns:1fr 1fr;gap:12px}
+  .glist .gift.main{grid-column:1/-1}
+  .glist .gift:not(.main){grid-template-columns:1fr;align-items:start;gap:10px;padding:10px}
+  .glist .gift:not(.main) img,.glist .gift:not(.main) img.wide{width:100%;height:auto;aspect-ratio:4/3;object-position:center 30%}
+  .glist .gift:not(.main) .tag{font-size:11px;padding:2px 8px;margin-bottom:6px}
+  .glist .gift:not(.main) h3{font-size:16px}
+  .glist .gift:not(.main) img.wide{object-position:left center}
+  .glist .gift:not(.main) p{display:none}
+}
 .only37[hidden]{display:none!important}
 .see-all{display:inline-block;margin-top:10px;font-size:15px;color:var(--butter);text-decoration:underline;text-underline-offset:3px}
 html{scroll-behavior:smooth}
@@ -262,13 +272,14 @@ footer p{margin:0 0 8px}
   <div class="wrap">
     <div class="narrow">
       <h2>Veja na prática</h2>
-      <p style="margin-top:10px;color:var(--soft)">Três vídeos curtos com o passo a passo. Eles também ficam na sua área de membros depois da compra.</p>
+      <p style="margin-top:10px;color:var(--soft)">Três vídeos curtos com o passo a passo. Eles também ficam no app depois da compra.</p>
     </div>
     <div class="vids">
       <figure><video src="videos/chocolate-derretendo.mp4" poster="videos/chocolate-derretendo.jpg" controls playsinline preload="none"></video><figcaption>Derretendo o chocolate em banho-maria</figcaption></figure>
       <figure><video src="videos/tutorial-vela-salgada.mp4" poster="videos/tutorial-vela-salgada.jpg" controls playsinline preload="none"></video><figcaption>Vela salgada de manteiga, do fogão à mesa</figcaption></figure>
       <figure><video src="videos/vela-no-pao.mp4" poster="videos/vela-no-pao.jpg" controls playsinline preload="none"></video><figcaption>Vela no pão italiano, montada na tábua</figcaption></figure>
     </div>
+    <div style="text-align:center;margin-top:24px"><a class="cta js-buy" href="#oferta"><span>Quero aprender por R$ <span class="js-preco">19,90</span></span></a></div>
   </div>
 </section>
 
@@ -336,8 +347,8 @@ footer p{margin:0 0 8px}
   <div class="wrap">
     <h2 class="narrow" style="margin:0">Para presentear, para a ceia, para vender</h2>
     <div class="uses">
-      <div class="use"><img src="img/presente.webp" alt="" loading="lazy" decoding="async"><div><h3>De presente</h3><p style="color:var(--soft);margin:6px 0 0">Na caixinha com etiqueta, para o amigo secreto, a professora, a sogra.</p></div></div>
-      <div class="use"><img src="img/salgadas.webp" alt="" loading="lazy" decoding="async"><div><h3>Na mesa da ceia</h3><p style="color:var(--soft);margin:6px 0 0">Um centro de mesa que vira entrada. Ninguém esquece.</p></div></div>
+      <div class="use"><img src="img/kitamigo.webp" alt="Vela de chocolate embrulhada para o amigo secreto" width="600" height="600" loading="lazy" decoding="async"><div><h3>De presente</h3><p style="color:var(--soft);margin:6px 0 0">Na caixinha com etiqueta, para o amigo secreto, a professora, a sogra.</p></div></div>
+      <div class="use"><img src="img/ceia.webp" alt="Mesa da ceia com velas comestíveis" width="600" height="600" loading="lazy" decoding="async"><div><h3>Na mesa da ceia</h3><p style="color:var(--soft);margin:6px 0 0">Um centro de mesa que vira entrada. Ninguém esquece.</p></div></div>
       <div class="use"><img src="img/encomendas.webp" alt="" loading="lazy" decoding="async"><div><h3>Por encomenda</h3><p style="color:var(--soft);margin:6px 0 0">Ingredientes de mercado e embalagem simples. O guia mostra como montar o cardápio.</p></div></div>
     </div>
   </div>
