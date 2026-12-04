@@ -168,6 +168,13 @@ section{padding:56px 0}
 .only37[hidden]{display:none!important}
 .see-all{display:inline-block;margin-top:10px;font-size:15px;color:var(--butter);text-decoration:underline;text-underline-offset:3px}
 html{scroll-behavior:smooth}
+.apps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:18px;overflow-x:auto;margin-top:24px;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.apps figure{margin:0;scroll-snap-align:start;text-align:center}
+.apps img{width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top;border:7px solid var(--cocoa);border-radius:30px;background:var(--cocoa);box-shadow:0 14px 30px rgba(42,23,16,.18);display:block}
+.apps figcaption{font-size:15px;color:var(--soft);margin-top:10px;line-height:1.35}
+@media(max-width:640px){.apps{grid-auto-columns:62%}}
+.offer .li-app{display:flex;gap:12px;align-items:center}
+.offer .li-app img{width:54px;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top;border:3px solid var(--cocoa);border-radius:10px;flex:none}
 .vids{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:16px;overflow-x:auto;margin-top:22px;padding-bottom:6px;scroll-snap-type:x mandatory}
 .vids figure{margin:0;scroll-snap-align:start}
 .vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--cocoa);display:block}
@@ -214,7 +221,7 @@ footer p{margin:0 0 8px}
       <button type="button" class="vsl-sound" id="vsl-sound">🔊 Ouvir</button></div>
     <div class="hero-cta">
       <a class="cta js-buy" href="#oferta"><span>Quero o receitário por R$ <span class="js-preco">19,90</span></span></a>
-      <p class="fine">35 receitas + 6 bônus grátis no seu e-mail · Garantia de 7 dias</p>
+      <p class="fine">35 receitas no app do celular e em PDF + 6 bônus grátis · Garantia de 7 dias</p>
       <a class="see-all" href="#o-que-vem">Ver tudo o que vem no receitário ↓</a>
     </div>
   </div>
@@ -308,6 +315,20 @@ footer p{margin:0 0 8px}
 </section>
 
 <section style="padding-top:0">
+  <div class="wrap">
+    <div class="narrow">
+      <h2>Tudo num app no seu celular</h2>
+      <p style="margin-top:10px;color:var(--soft)">Você entra com o e-mail da compra, sem senha. Abre a receita na cozinha, marca a lista no mercado e vê quanto cobrar se for vender. E ainda leva o PDF para imprimir.</p>
+    </div>
+    <div class="apps">
+      <figure><img src="img/app/receitas.webp" alt="Tela de receitas do app Chama Doce, com foto de cada vela" width="420" height="840" loading="lazy" decoding="async"><figcaption>As 35 receitas, com foto e vídeo</figcaption></figure>
+      <figure><img src="img/app/lista.webp" alt="Tela da lista de compras do app, com os ingredientes para marcar" width="420" height="840" loading="lazy" decoding="async"><figcaption>A lista de compras das velas que você escolher</figcaption></figure>
+      <figure><img src="img/app/preco.webp" alt="Tela da calculadora de preço do app, mostrando o preço sugerido por vela" width="420" height="840" loading="lazy" decoding="async"><figcaption>Quanto cobrar por vela, já com o lucro</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
   <div class="wrap narrow">
     <div class="inside">
       <h2>O que vem no receitário</h2>
@@ -371,7 +392,7 @@ footer p{margin:0 0 8px}
       <p style="color:#E9D6C4;margin-top:8px">Pagamento único. Acesso na hora pelo app no celular e pelo e-mail.</p>
       <div class="price"><small>R$</small><span class="js-preco">19,90</span></div>
       <ul class="check">
-        <li>App Chama Doce no celular: as 35 receitas, vídeo-aulas, lista de compras e calculadora de preço</li>
+        <li class="li-app"><img src="img/app/receitas.webp" alt="" width="420" height="840" loading="lazy" decoding="async"><span><b>App Chama Doce no celular:</b> as 35 receitas, vídeo-aulas, lista de compras e calculadora de preço</span></li>
         <li>Receitário completo em PDF, para imprimir</li>
         <li>As 3 bases, o pavio e a tabela de problemas e soluções</li>
         <li>Bônus grátis: 5 vídeo-aulas passo a passo</li>
