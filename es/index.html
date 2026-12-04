@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Llama Dulce · Recetario de Velas Comestibles Gourmet</title>
+<meta name="description" content="35 recetas de velas comestibles dulces y saladas que se derriten en salsa en la mesa. App en el celular y PDF en español, con acceso inmediato.">
+<meta property="og:title" content="La vela que enciendes y te comes">
+<meta property="og:description" content="35 recetas de velas comestibles dulces y saladas. Para el intercambio navideño, para la cena y para vender por pedido.">
+<meta property="og:image" content="../img/hero.webp">
+<link rel="preload" as="image" href="../img/hero.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/dm-sans.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/fraunces.woff2" crossorigin>
+<script>
+  // ===== CONFIGURACIÓN (Llama Dulce, México) =====
+  window.CHAMA = {
+    checkoutUrl: '', // oferta en MXN de la Wiven (vacío = los botones bajan a la oferta)
+    pixelId: '2197140987674239',
+    preco: 249,
+    precoTxt: '249',
+    // Precio de cada parte vendida por separado en la Wiven (suman el "Todo por separado")
+    separado: { recetario: 249, videos: 99, algo: 49, empaques: 79, kit: 129 }
+  };
+</script>
+<!-- Meta Pixel (no dispara en vista previa) -->
+<script>
+if (!/claude|localhost|127\.0\.0\.1/.test(location.hostname)) {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', window.CHAMA.pixelId); fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Recetario Llama Dulce',value:window.CHAMA.preco,currency:'MXN'});
+}
+</script>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/fraunces.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url(../fonts/dm-sans.woff2) format('woff2')}
+:root{
+  --cocoa:#2A1710; --cocoa-2:#3D2419; --milk:#FFF8EE; --butter:#F3C969; --butter-d:#E0AE3F;
+  --sage:#6E7F5B; --berry:#A3293B; --ink:#2A1710; --soft:#7B6355;
+  --serif:'Fraunces', Georgia, serif; --sans:'DM Sans', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--milk);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.12;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,6vw,40px)}
+h3{font-size:22px}
+p{margin:0 0 14px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.narrow{max-width:680px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--butter-d);outline-offset:3px;border-radius:6px}
+
+.bar{background:var(--berry);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
+
+/* HERO */
+.hero{background:var(--cocoa);color:var(--milk);position:relative;padding-bottom:40px}
+.hero-grid{display:grid;gap:28px;padding-top:26px}
+.brand{font-family:var(--serif);font-size:20px;color:var(--butter);margin-bottom:22px}
+.hero-photo{border-radius:22px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(40px,10vw,68px);margin-bottom:16px}
+.hero .lead{font-size:19px;color:#F1E2D2;max-width:30ch}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--butter);color:var(--cocoa);font-weight:700;font-size:18px;text-decoration:none;padding:18px 28px;border-radius:999px;border:0;cursor:pointer;width:100%;max-width:420px;box-shadow:0 10px 0 -4px var(--butter-d);transition:transform .12s, box-shadow .12s}
+.cta:hover{transform:translateY(-1px)}
+.cta:active{transform:translateY(3px);box-shadow:0 5px 0 -4px var(--butter-d)}
+.fine{font-size:14px;color:#CDB7A5;margin-top:12px}
+.hero .hero-txt h1{font-size:clamp(34px,8.4vw,58px)}
+.vsl{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16;max-height:72vh;margin:0 auto;width:100%;max-width:400px;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.vsl video{width:100%;height:100%;object-fit:cover;display:block}
+.zoom{position:fixed;inset:0;z-index:100000;background:rgba(20,10,6,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+.zoom[hidden]{display:none}
+.zoom img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
+.zoom button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,248,238,.15);color:#fff;font-size:20px;cursor:pointer}
+.vsl-sound{position:absolute;right:12px;bottom:12px;background:rgba(42,23,16,.82);color:#fff;border:1px solid rgba(243,201,105,.5);border-radius:999px;padding:8px 14px;font:600 14px var(--sans);cursor:pointer}
+.hero-grid{grid-template-areas:"txt" "vsl" "cta"}
+.hero-txt{grid-area:txt}.vsl{grid-area:vsl}.hero-cta{grid-area:cta}
+@media (min-width:880px){
+  .hero-grid{grid-template-columns:1.1fr 1fr;grid-template-areas:"txt vsl" "cta vsl";align-items:center;padding-top:40px}
+  .hero-cta{align-self:start}
+}
+
+/* drip: o elemento marcante */
+.drip{display:block;width:100%;height:90px;margin-top:-1px;color:var(--cocoa)}
+.drip path{fill:currentColor}
+@media (prefers-reduced-motion:no-preference){
+  .drip .d{transform-origin:top;animation:drip 2.4s cubic-bezier(.5,0,.3,1) .4s both}
+  @keyframes drip{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+}
+
+section{padding:56px 0}
+.how{display:grid;gap:26px;margin-top:28px}
+.how-step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.how-step b{display:block;font-family:var(--serif);font-size:20px;margin-bottom:2px}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--cocoa);color:var(--butter);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:20px}
+.how-photo{border-radius:20px;overflow:hidden;aspect-ratio:1}
+.how-photo img{width:100%;height:100%;object-fit:cover}
+.open{background:#fff;border:1px solid #EFE2D1;border-radius:26px;padding:28px 24px}
+.open p{color:var(--soft)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.list li{background:var(--milk);border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px}
+@media (min-width:880px){.how-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
+
+/* linhas de sabor */
+.flavors{display:grid;gap:22px;margin-top:30px}
+.flv{border-radius:22px;overflow:hidden;background:#fff;border:1px solid #EFE2D1}
+.flv img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.flv .in{padding:22px 22px 24px}
+.flv.salt h3{color:var(--sage)} .flv.sweet h3{color:var(--berry)}
+.flv ul{margin:10px 0 0;padding-left:18px;color:var(--soft)}
+@media (min-width:880px){.flavors{grid-template-columns:1fr 1fr}}
+
+.inside{background:#fff;border-radius:26px;padding:30px 24px;border:1px solid #EFE2D1}
+.check{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.check li{padding-left:34px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:var(--butter) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%232A1710' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+.bonus{display:grid;gap:14px;margin-top:22px}
+.bn{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--milk);border-radius:16px;padding:14px 16px}
+.bn .ic{width:46px;height:46px;border-radius:12px;background:var(--cocoa);color:var(--butter);display:flex;align-items:center;justify-content:center;font-size:22px}
+.bn small{display:block;color:var(--soft);font-size:14px}
+
+.uses{display:grid;gap:18px;margin-top:26px}
+.use{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.use img{width:96px;height:96px;border-radius:18px;object-fit:cover}
+@media (min-width:880px){.uses{grid-template-columns:repeat(3,1fr)}.use{grid-template-columns:1fr}.use img{width:100%;height:auto;aspect-ratio:1}}
+
+.xmas{background:var(--cocoa);color:var(--milk);border-radius:28px;overflow:hidden;display:grid}
+.xmas img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.xmas .in{padding:28px 24px 32px}
+.xmas .in p{color:#E9D6C4}
+@media (min-width:880px){.xmas{grid-template-columns:1.1fr 1fr;align-items:center}.xmas img{height:100%;aspect-ratio:auto}}
+
+/* dor */
+.pain{background:#fff;border:1px solid #EFE2D1;border-radius:26px;padding:28px 24px}
+.pain ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.pain li{padding-left:34px;position:relative}
+.pain li::before{content:"✕";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--berry);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pain .fix{margin-top:18px;font-weight:700;color:var(--sage)}
+
+/* bônus grátis */
+.gifts{background:var(--cocoa);color:var(--milk);padding:56px 0}
+.gifts h2{color:var(--milk)}
+.gifts .sub{color:#E9D6C4;margin-top:10px}
+.glist{display:grid;gap:18px;margin-top:28px}
+.gift{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;background:var(--cocoa-2);border:1px solid rgba(243,201,105,.25);border-radius:20px;padding:14px}
+.gift img{width:118px;height:160px;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.gift img.wide{height:118px;object-position:center}
+.gift .tag{display:inline-block;background:var(--butter);color:var(--cocoa);font-weight:700;font-size:13px;letter-spacing:.04em;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.gift h3{color:var(--milk);font-size:20px}
+.gift p{color:#E9D6C4;font-size:15px;margin:6px 0 0}
+.gift.main{border-color:var(--butter)}
+@media (max-width:879px){
+  .glist{grid-template-columns:1fr 1fr;gap:12px}
+  .glist .gift.main{grid-column:1/-1}
+  .glist .gift:not(.main){grid-template-columns:1fr;align-items:start;gap:10px;padding:10px}
+  .glist .gift:not(.main) img,.glist .gift:not(.main) img.wide{width:100%;height:auto;aspect-ratio:4/3;object-position:center 30%}
+  .glist .gift:not(.main) .tag{font-size:11px;padding:2px 8px;margin-bottom:6px}
+  .glist .gift:not(.main) h3{font-size:16px}
+  .glist .gift:not(.main) img.wide{object-position:left center}
+  .glist .gift:not(.main) p{display:none}
+}
+.only37[hidden]{display:none!important}
+.see-all{display:inline-block;margin-top:10px;font-size:15px;color:var(--butter);text-decoration:underline;text-underline-offset:3px}
+html{scroll-behavior:smooth}
+.apps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:18px;overflow-x:auto;margin-top:24px;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.apps figure{margin:0;scroll-snap-align:start;text-align:center}
+.apps img{width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top;border:7px solid var(--cocoa);border-radius:30px;background:var(--cocoa);box-shadow:0 14px 30px rgba(42,23,16,.18);display:block}
+.apps figcaption{font-size:15px;color:var(--soft);margin-top:10px;line-height:1.35}
+@media(max-width:640px){.apps{grid-auto-columns:62%}}
+.offer .li-app{display:flex;gap:12px;align-items:center}
+.offer .li-app img{width:54px;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top;border:3px solid var(--cocoa);border-radius:10px;flex:none}
+.vids{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:16px;overflow-x:auto;margin-top:22px;padding-bottom:6px;scroll-snap-type:x mandatory}
+.vids figure{margin:0;scroll-snap-align:start}
+.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--cocoa);display:block}
+.vids figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+@media (min-width:880px){.glist{grid-template-columns:1fr 1fr}}
+
+/* oferta */
+.offer{background:var(--cocoa);color:var(--milk);border-radius:30px;padding:34px 24px;text-align:center;position:relative}
+.offer h2{color:var(--milk)}
+.price{font-family:var(--serif);font-size:72px;line-height:1;color:var(--butter);margin:18px 0 4px}
+.price small{font-size:26px;vertical-align:top;margin-right:4px}
+.offer .check{text-align:left;max-width:420px;margin:22px auto 26px;color:#F1E2D2}
+.pay{font-size:14px;color:#CDB7A5;margin-top:14px}
+.guar{display:flex;gap:14px;align-items:center;text-align:left;max-width:460px;margin:26px auto 0;padding:16px;border:1px solid rgba(243,201,105,.35);border-radius:16px;font-size:15px;color:#F1E2D2}
+.guar .seal{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid var(--butter);color:var(--butter);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:20px}
+
+details{border-bottom:1px solid #E8D9C6;padding:16px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-family:var(--serif);font-size:24px;line-height:1;color:var(--berry)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--soft)}
+
+footer{background:var(--cocoa);color:#BFA895;font-size:13px;padding:34px 0 90px;text-align:center}
+footer p{margin:0 0 8px}
+
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;display:none}
+.sticky .cta{max-width:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@media (max-width:879px){.sticky.on{display:block}}
+</style>
+<style>
+.old{font-size:15px;color:#CDB7A5;margin-top:14px}
+.old s{color:#E9D6C4}
+.parts{max-width:420px;margin:14px auto 0;font-size:14px;color:#CDB7A5;text-align:left}
+.parts div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(243,201,105,.25);padding:5px 0}
+.hero-photo-es{border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-height:72vh;max-width:400px;width:100%;margin:0 auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.hero-photo-es img{width:100%;height:100%;object-fit:cover}
+.hero-grid{grid-template-areas:"txt" "vsl" "cta"}
+.hero-photo-es{grid-area:vsl}
+.nota{font-size:14px;color:var(--soft)}
+</style>
+<script src="../clarity.js" data-pagina="vendas-es" defer></script>
+</head>
+<body>
+
+<div class="bar">Precio de Navidad: $<span class="js-preco">249</span> MXN · Acceso inmediato</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <div class="brand">Llama Dulce</div>
+      <h1>El regalo de intercambio que nadie va a creer que hiciste tú</h1>
+      <p class="lead">Una vela de chocolate que quien la recibe enciende y se come con fresas. La haces en casa, la pones en una cajita con etiqueta y entregas un regalo con cara de tienda.</p>
+    </div>
+    <div class="hero-photo-es"><img src="../img/hero.webp" alt="Vela comestible de chocolate encendida, derritiéndose sobre la mesa" width="800" height="1000"></div>
+    <div class="hero-cta">
+      <a class="cta js-buy" href="#oferta"><span>Quiero el recetario por $<span class="js-preco">249</span></span></a>
+      <p class="fine">35 recetas en una app en tu celular y en PDF, en español · Garantía de 7 días</p>
+      <a class="see-all" href="#que-incluye">Ver todo lo que incluye ↓</a>
+    </div>
+  </div>
+</header>
+<svg class="drip" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path class="d" d="M0 0h1440v22c-38 0-44 30-70 30s-28-30-62-30c-30 0-30 58-62 58s-30-58-64-58c-40 0-44 18-86 18s-46-18-90-18c-36 0-38 44-70 44s-34-44-72-44c-44 0-48 26-92 26s-46-26-88-26c-34 0-36 64-70 64s-34-64-70-64c-44 0-48 20-90 20s-44-20-86-20c-36 0-38 38-70 38s-34-38-68-38c-40 0-46 28-88 28S52 22 0 22z"/></svg>
+
+<section style="padding-bottom:0">
+  <div class="wrap narrow">
+    <div class="pain">
+      <h2>Cada diciembre es lo mismo</h2>
+      <ul>
+        <li>El intercambio tiene límite de precio y no quieres dar otra caja de chocolates que termina en un cajón.</li>
+        <li>Está la maestra, la suegra, los compañeros de la oficina, la vecina… y comprar regalo para todos pesa en la cartera.</li>
+        <li>Quieres regalar algo hecho por ti, pero con cara de tienda, no de "lo hice en casa".</li>
+        <li>Ya intentaste hacer una vela que viste en internet y se hundió, se rompió o la llama quedó altísima.</li>
+      </ul>
+      <p class="fix">Con el recetario haces una tanda en una tarde, la empacas en cajitas con etiqueta y resuelves toda tu lista de regalos.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap how-wrap">
+    <div>
+      <h2>De la estufa a la cajita en una tarde</h2>
+      <p style="margin-top:12px;color:var(--soft)">No necesitas moldes especiales ni experiencia en repostería. La base es chocolate (o mantequilla con especias, para las saladas) y el pabilo es de hilo de algodón.</p>
+      <div class="how">
+        <div class="how-step"><div class="dot">1</div><div><b>Derrite y llena el vaso</b>Chocolate derretido en un vaso de papel, con el pabilo en medio.</div></div>
+        <div class="how-step"><div class="dot">2</div><div><b>Enfría y desmolda</b>Una hora en el congelador y queda firme. Solo rompes el vaso.</div></div>
+        <div class="how-step"><div class="dot">3</div><div><b>Empaca y etiqueta</b>Cajita, moño y la etiqueta lista para imprimir que viene en el bono. Lista para entregar.</div></div>
+      </div>
+    </div>
+    <div class="how-photo" style="margin-top:28px"><img src="../img/presente.webp" alt="Vela de chocolate empacada en una cajita de regalo con moño y etiqueta" width="800" height="800" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="narrow">
+      <h2>Míralo en la práctica</h2>
+      <p style="margin-top:10px;color:var(--soft)">Tres videos cortos con el paso a paso. También quedan en la app después de la compra.</p>
+      <p class="nota">Los videos están narrados en portugués; se entienden perfecto con la imagen, y la receta completa está en español en la app.</p>
+    </div>
+    <div class="vids">
+      <figure><video src="../videos/chocolate-derretendo.mp4" poster="../videos/chocolate-derretendo.jpg" controls playsinline preload="none"></video><figcaption>Derritiendo el chocolate a baño María</figcaption></figure>
+      <figure><video src="../videos/tutorial-vela-salgada.mp4" poster="../videos/tutorial-vela-salgada.jpg" controls playsinline preload="none"></video><figcaption>Vela salada de mantequilla, de la estufa a la mesa</figcaption></figure>
+      <figure><video src="../videos/vela-no-pao.mp4" poster="../videos/vela-no-pao.jpg" controls playsinline preload="none"></video><figcaption>Vela en pan campesino, armada en la tabla</figcaption></figure>
+    </div>
+    <div style="text-align:center;margin-top:24px"><a class="cta js-buy" href="#oferta"><span>Quiero aprender por $<span class="js-preco">249</span></span></a></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap narrow">
+    <div class="open">
+      <h2>Ahora imagina a la persona abriendo tu cajita</h2>
+      <p style="margin-top:12px">Quita el moño, ve una vela de chocolate y cree que es solo decoración. Entonces le cuentas: la enciende, espera a que se derrita y se la come con fresas. Es el regalo del que todos hablan en el intercambio.</p>
+      <p>Y como sale una tanda a la vez, alcanza para toda tu lista:</p>
+      <ul class="list"><li>Intercambio de la oficina</li><li>Maestra</li><li>Suegra</li><li>Compañeros</li><li>Vecinos</li><li>Recuerdito de la cena</li></ul>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="narrow" style="margin:0">Saladas para el pan, dulces para la fruta</h2>
+    <div class="flavors">
+      <div class="flv salt"><img src="../img/salgadas.webp" alt="Vela de mantequilla de ajo y finas hierbas encendida dentro de un pan campesino" width="1100" height="733" loading="lazy" decoding="async">
+        <div class="in"><h3>14 velas saladas</h3><ul><li>Ajo y finas hierbas, ajo rostizado con romero</li><li>Parmesano, provolone, gorgonzola con nuez</li><li>Miel picante, tocino, chimichurri</li><li>Norteña de machaca con chipotle</li></ul></div></div>
+      <div class="flv sweet"><img src="../img/doces.webp" alt="Velas dulces de chocolate, fresa y cajeta derritiéndose sobre mármol" width="1100" height="733" loading="lazy" decoding="async">
+        <div class="in"><h3>14 velas dulces</h3><ul><li>Chocolate que se vuelve fondue</li><li>Chocolate mexicano con chile, cajeta con flor de sal</li><li>Canela y miel para el pan dulce</li><li>Mazapán de cacahuate, coco, pistache</li></ul></div></div>
+    </div>
+    <p style="margin-top:18px;color:var(--soft)">Y 7 especiales más: vegana dulce y salada, sin azúcar añadida, la vela con cobertura escurrida, el centro de mesa en pan campesino y las mini velas para recuerdito.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="narrow">
+      <h2>Todo en una app en tu celular</h2>
+      <p style="margin-top:10px;color:var(--soft)">Entras con el correo de tu compra, sin contraseña. Abres la receta en la cocina, palomeas la lista en el súper y ves cuánto cobrar si vas a vender. Y además te llevas el PDF para imprimir.</p>
+    </div>
+    <div class="apps">
+      <figure><img src="../img/app/es/receitas.webp" alt="Pantalla de recetas de la app Llama Dulce, con foto de cada vela" width="420" height="840" loading="lazy" decoding="async"><figcaption>Las 35 recetas, con foto y video</figcaption></figure>
+      <figure><img src="../img/app/es/lista.webp" alt="Pantalla de la lista del súper de la app, con los ingredientes para palomear" width="420" height="840" loading="lazy" decoding="async"><figcaption>La lista del súper de las velas que elijas</figcaption></figure>
+      <figure><img src="../img/app/es/preco.webp" alt="Pantalla de la calculadora de precio de la app, con el precio sugerido por vela" width="420" height="840" loading="lazy" decoding="async"><figcaption>Cuánto cobrar por vela, ya con tu ganancia</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap narrow">
+    <div class="inside">
+      <h2>Qué trae el recetario</h2>
+      <ul class="check">
+        <li><b>35 recetas</b>, cada una con ingredientes, preparación, cuánto dura y con qué servirla</li>
+        <li><b>Las 3 bases</b> que sostienen todas las recetas: mantequilla, chocolate y chocolate blanco</li>
+        <li><b>El pabilo correcto:</b> qué material usar y cómo prepararlo para que queme limpio</li>
+        <li><b>Tabla de problemas y soluciones:</b> especias que se hunden, llama alta, vela que se rompe</li>
+        <li><b>Cómo servir, conservar y usar con seguridad</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="gifts" id="que-incluye">
+  <div class="wrap">
+    <div class="narrow">
+      <h2>Junto con el recetario te llevas 4 bonos gratis</h2>
+      <p class="sub">Todo llega al mismo correo y a la app, en cuanto se acredita el pago. No pagas nada extra por ellos.</p>
+    </div>
+    <div class="glist">
+      <div class="gift main"><img src="../img/bonus/es/recetario.webp" alt="Portada del Recetario Llama Dulce" loading="lazy" decoding="async"><div><span class="tag">EL RECETARIO</span><h3>35 recetas de velas comestibles</h3><p>Dulces y saladas, con las 3 bases, el pabilo correcto y cuánto dura cada una.</p></div></div>
+      <div class="gift"><img class="wide" src="../videos/chocolate-derretendo.jpg" alt="Videoclase de la vela de chocolate" loading="lazy" decoding="async"><div><span class="tag">BONO GRATIS 1</span><h3>Videoclases paso a paso</h3><p>Chocolate a baño María, vela salada de mantequilla y centro de mesa en pan. Narradas en portugués, se entienden con la imagen.</p></div></div>
+      <div class="gift"><img src="../img/bonus/es/algo.webp" alt="Portada del bono ¿Algo salió mal?" loading="lazy" decoding="async"><div><span class="tag">BONO GRATIS 2</span><h3>¿Algo salió mal? Así se arregla</h3><p>Los 12 problemas más comunes, como especias que se hunden y llama alta, y cómo resolver cada uno.</p></div></div>
+      <div class="gift"><img src="../img/bonus/es/empaques.webp" alt="Portada del bono Empaques y Etiquetas" loading="lazy" decoding="async"><div><span class="tag">BONO GRATIS 3</span><h3>Empaques y etiquetas para regalo</h3><p>Materiales baratos, 4 armados de empaque y etiquetas listas para imprimir, incluida "Para mi intercambio".</p></div></div>
+      <div class="gift"><img src="../img/bonus/es/kit.webp" alt="Portada del bono Kit para Vender" loading="lazy" decoding="async"><div><span class="tag">BONO GRATIS 4</span><h3>Kit para vender</h3><p>Cómo calcular el precio, dónde vender, mensajes listos para WhatsApp y la guía de fotos con el celular.</p></div></div>
+    </div>
+    <div style="text-align:center;margin-top:30px"><a class="cta js-buy" href="#oferta">Quiero el recetario y los 4 bonos</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="narrow" style="margin:0">Para regalar, para la cena, para vender</h2>
+    <div class="uses">
+      <div class="use"><img src="../img/kitamigo.webp" alt="Vela de chocolate envuelta para el intercambio" width="600" height="600" loading="lazy" decoding="async"><div><h3>De regalo</h3><p style="color:var(--soft);margin:6px 0 0">En cajita con etiqueta, para el intercambio, la maestra, la suegra.</p></div></div>
+      <div class="use"><img src="../img/ceia.webp" alt="Mesa de la cena con velas comestibles" width="600" height="600" loading="lazy" decoding="async"><div><h3>En la cena de Navidad</h3><p style="color:var(--soft);margin:6px 0 0">Un centro de mesa que se vuelve entrada. Nadie lo olvida.</p></div></div>
+      <div class="use"><img src="../img/encomendas.webp" alt="" loading="lazy" decoding="async"><div><h3>Por pedido</h3><p style="color:var(--soft);margin:6px 0 0">Ingredientes del súper y empaque sencillo. El bono te enseña a armar tu menú y a cobrar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="oferta" style="padding-top:0">
+  <div class="wrap narrow">
+    <div class="offer">
+      <h2>Recetario Llama Dulce</h2>
+      <p style="color:#E9D6C4;margin-top:8px">Pago único. Acceso inmediato en la app de tu celular y por correo.</p>
+      <p class="old">Todo por separado: <s>$<span id="suma">605</span> MXN</s></p>
+      <div class="price"><small>$</small><span class="js-preco">249</span></div>
+      <p style="color:#CDB7A5;margin:0">pesos mexicanos</p>
+      <div class="parts" aria-label="Precio de cada parte por separado">
+        <div><span>Recetario (app + PDF)</span><span>$<span data-p="recetario">249</span></span></div>
+        <div><span>Videoclases</span><span>$<span data-p="videos">99</span></span></div>
+        <div><span>¿Algo salió mal? Así se arregla</span><span>$<span data-p="algo">49</span></span></div>
+        <div><span>Empaques y etiquetas</span><span>$<span data-p="empaques">79</span></span></div>
+        <div><span>Kit para vender</span><span>$<span data-p="kit">129</span></span></div>
+      </div>
+      <ul class="check">
+        <li class="li-app"><img src="../img/app/es/receitas.webp" alt="" width="420" height="840" loading="lazy" decoding="async"><span><b>App Llama Dulce en tu celular:</b> las 35 recetas, videoclases, lista del súper y calculadora de precio</span></li>
+        <li>Recetario completo en PDF, para imprimir</li>
+        <li>Las 3 bases, el pabilo y la tabla de problemas y soluciones</li>
+        <li>Bono gratis: videoclases paso a paso</li>
+        <li>Bono gratis: ¿Algo salió mal? Así se arregla</li>
+        <li>Bono gratis: empaques y etiquetas para regalo</li>
+        <li>Bono gratis: kit para vender</li>
+      </ul>
+      <a class="cta js-buy" href="#oferta"><span>Comprar ahora por $<span class="js-preco">249</span></span></a>
+      <p class="pay">Pago seguro · Acceso inmediato</p>
+      <div class="guar"><div class="seal">7</div><div><b>Garantía de 7 días.</b> Si no te gusta, pide el reembolso dentro de los 7 días después de la compra y te devolvemos todo.</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap narrow">
+    <h2 style="margin-bottom:12px">Preguntas frecuentes</h2>
+    <details><summary>¿Está en español?</summary><p>Sí. La app, el recetario en PDF y los bonos están en español. Solo las videoclases están narradas en portugués, pero se entienden perfecto con la imagen.</p></details>
+    <details><summary>¿Es solo PDF o tiene video?</summary><p>Tiene los dos, y una app. En la app Llama Dulce abres la receta en el celular, ves la videoclase cuando hay, armas la lista del súper y calculas el precio para vender. El recetario también viene en PDF, para imprimir.</p></details>
+    <details><summary>¿Me da tiempo para el intercambio?</summary><p>Sí. La vela queda firme con una hora de congelador, y las de chocolate duran hasta 20 días. Puedes hacer la tanda el fin de semana y entregarla en la semana del intercambio.</p></details>
+    <details><summary>¿Cómo lo recibo?</summary><p>En cuanto se acredita el pago, el acceso llega a tu correo. Para entrar a la app solo usas el correo de la compra y los 4 últimos números de tu celular, sin contraseña.</p></details>
+    <details><summary>¿Necesito experiencia en la cocina?</summary><p>No. Si puedes mezclar mantequilla con especias y llenar un vaso, puedes hacerla. Las bases están explicadas paso a paso.</p></details>
+    <details><summary>¿El pabilo se come?</summary><p>El pabilo es la única parte que no se come. El recetario te enseña a usar hilo 100% algodón crudo o pabilo de cáñamo apto para alimentos, y a quitarlo antes de comerte el fondo.</p></details>
+    <details><summary>¿Cuánto dura la vela?</summary><p>Las de mantequilla con ajo y hierbas duran de 4 a 7 días en el refrigerador. Las de chocolate, hasta 20 días. Cada receta dice cuánto dura.</p></details>
+    <details><summary>¿Puedo vender las velas que haga?</summary><p>Puedes vender las velas que hagas. Lo que no puedes es revender ni compartir el archivo del recetario. Para vender comida hecha en casa, revisa las reglas sanitarias de tu ciudad.</p></details>
+    <details><summary>¿Y si no me gusta?</summary><p>Tienes 7 días de garantía. Solo pide el reembolso en la plataforma de pago o por el correo de soporte.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Llama Dulce · Circula Flow LTDA (Brasil) · CNPJ 68.061.465/0001-96 · soporte: suporte@circulaflow.com.br</p>
+    <p>Este sitio no está afiliado a Facebook ni a Meta Platforms. Los resultados y la apariencia de las velas varían según los ingredientes y la práctica.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="cta js-buy" href="#oferta"><span>Quiero el recetario por $<span class="js-preco">249</span></span></a></div>
+
+<div id="zoom" class="zoom" hidden role="dialog" aria-label="Foto ampliada"><img alt=""><button type="button" aria-label="Cerrar">✕</button></div>
+<script>
+(function(){
+  var C = window.CHAMA;
+  document.querySelectorAll('.js-preco').forEach(function(e){ e.textContent = C.precoTxt; });
+  // "Todo por separado": suma de los precios reales de cada parte en la Wiven
+  var total = 0;
+  document.querySelectorAll('[data-p]').forEach(function(e){ var v = C.separado[e.getAttribute('data-p')] || 0; e.textContent = v; total += v; });
+  document.getElementById('suma').textContent = total;
+  var zoom = document.getElementById('zoom'), zimg = zoom && zoom.querySelector('img');
+  if (zoom && zimg) {
+    document.querySelectorAll('section img, .hero-photo-es img').forEach(function(im){
+      im.style.cursor = 'zoom-in';
+      im.addEventListener('click', function(){ zimg.src = im.currentSrc || im.src; zimg.alt = im.alt; zoom.hidden = false; document.body.style.overflow = 'hidden'; });
+    });
+    var fechar = function(){ zoom.hidden = true; document.body.style.overflow = ''; };
+    zoom.addEventListener('click', fechar);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fechar(); });
+  }
+  if (C.checkoutUrl) {
+    var url = C.checkoutUrl;
+    var qs = location.search.replace(/^\?/, '');
+    if (qs) url += (url.indexOf('?') < 0 ? '?' : '&') + qs;
+    document.querySelectorAll('.js-buy').forEach(function(a){ a.href = url; });
+  }
+  var st = document.getElementById('sticky'), hero = document.querySelector('.hero'), offer = document.getElementById('oferta');
+  if ('IntersectionObserver' in window){
+    var heroVis = true, offerVis = false;
+    var upd = function(){ st.classList.toggle('on', !heroVis && !offerVis); };
+    new IntersectionObserver(function(e){ heroVis = e[0].isIntersecting; upd(); }).observe(hero);
+    new IntersectionObserver(function(e){ offerVis = e[0].isIntersecting; upd(); }).observe(offer);
+  }
+})();
+</script>
+<!-- TIMER -->
+<div id="visit-timer" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#d00;color:#fff;text-align:center;font:700 16px/1.4 sans-serif;padding:8px">Tiempo restante para esta oferta: 20:00</div>
+<script>
+(() => {
+  const duration = 20 * 60 * 1000;
+  const key = 'visitTimerStartedAt';
+  let startedAt = Number(sessionStorage.getItem(key));
+  if (!startedAt || !Number.isFinite(startedAt)) {
+    startedAt = Date.now();
+    sessionStorage.setItem(key, String(startedAt));
+  }
+  const display = document.getElementById('visit-timer');
+  document.body.style.paddingTop = display.offsetHeight + 'px';
+  let interval;
+  const update = () => {
+    const remaining = Math.max(0, Math.ceil((duration - (Date.now() - startedAt)) / 1000));
+    const mm = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const ss = String(remaining % 60).padStart(2, '0');
+    display.textContent = `Tiempo restante para esta oferta: ${mm}:${ss}`;
+    if (remaining === 0 && interval) clearInterval(interval);
+  };
+  update();
+  interval = setInterval(update, 1000);
+})();
+</script>
+<!-- /TIMER --></body>
+</html>
