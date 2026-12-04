@@ -14,14 +14,14 @@
 <script>
   // ===== CONFIGURAÇÃO: troque aqui quando o checkout estiver pronto =====
   window.CHAMA = {
-    checkoutUrl: 'https://pay.kiwify.com.br/S5GIXXh', // checkout Kiwify (oferta R$19,90 + 2 bumps; upsell em obrigado.html)
+    checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmx852bwt018m01okldjcoq6g?offer=3T9UVII', // checkout Wiven R$19,90 (bumps, upsell e downsell configurados na Wiven). Kiwify antiga: https://pay.kiwify.com.br/S5GIXXh
     pixelId: '2197140987674239',       // Pixel Chama Doce - Velas
     preco: 19.90,
     precoTxt: '19,90'
   };
-  // Teste de preço: ?v=37 usa a oferta de R$37 da Kiwify (mesma página, mesmo produto)
+  // Teste de preço: ?v=37 vai para o produto "Receitário + Kit Amigo Secreto" (R$37) na Wiven. Kiwify antiga: https://pay.kiwify.com.br/ETuCS3k
   if (new URLSearchParams(location.search).get('v') === '37') {
-    window.CHAMA.checkoutUrl = 'https://pay.kiwify.com.br/ETuCS3k';
+    window.CHAMA.checkoutUrl = 'https://checkout.wiven.com.br/checkout/cmx8d2hml2el101q45nblndvn?offer=EDATCN3';
     window.CHAMA.preco = 37;
     window.CHAMA.precoTxt = '37';
     document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.only37').forEach(function(e){e.hidden=false})});
@@ -396,7 +396,7 @@ footer p{margin:0 0 8px}
 
 <script>
 (function(){
-  // Repassa UTMs/fbclid do anúncio para o checkout (a Kiwify lê da URL)
+  // Repassa UTMs/fbclid do anúncio para o checkout (a Wiven lê da URL)
   document.querySelectorAll('.js-preco').forEach(function(e){ e.textContent = window.CHAMA.precoTxt; });
   var bar = document.querySelector('.bar'); if (bar && window.CHAMA.precoTxt !== '19,90') bar.textContent = bar.textContent.replace('19,90', window.CHAMA.precoTxt);
   var v = document.getElementById('vsl'), sb = document.getElementById('vsl-sound');
