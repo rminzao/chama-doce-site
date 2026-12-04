@@ -14,7 +14,10 @@
 <script>
   // ===== CONFIGURACIÓN (Llama Dulce, México) =====
   window.CHAMA = {
-    checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmx9777r7008j01pukha982tk?offer=689FKIQ', // oferta MXN 249 en la Wiven
+    checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmx9777r7008j01pukha982tk?offer=689FKIQ', // oferta MXN 249 en la Wiven (tarjeta)
+    // Link de pago de la XPag (OXXO y transferencia SPEI). Con valor, los botones principales van a la XPag
+    // y la Wiven queda como "pagar con tarjeta". Vacío: todo sigue en la Wiven.
+    xpagUrl: '',
     pixelId: '2197140987674239',
     preco: 249,
     precoTxt: '249',
@@ -185,6 +188,10 @@ html{scroll-behavior:smooth}
 .price small{font-size:26px;vertical-align:top;margin-right:4px}
 .offer .check{text-align:left;max-width:420px;margin:22px auto 26px;color:#F1E2D2}
 .pay{font-size:14px;color:#CDB7A5;margin-top:14px}
+.card-alt{display:inline-block;margin-top:14px;padding:10px 18px;border:1px solid rgba(243,201,105,.55);border-radius:999px;color:#F3C969;font-size:15px;font-weight:700;text-decoration:none}
+.card-alt:hover{background:rgba(243,201,105,.1)}
+.card-alt[hidden]{display:none}
+.fine a{color:#F3C969}
 .guar{display:flex;gap:14px;align-items:center;text-align:left;max-width:460px;margin:26px auto 0;padding:16px;border:1px solid rgba(243,201,105,.35);border-radius:16px;font-size:15px;color:#F1E2D2}
 .guar .seal{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid var(--butter);color:var(--butter);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:20px}
 
@@ -228,6 +235,7 @@ footer p{margin:0 0 8px}
     <div class="hero-photo-es"><img src="../img/hero.webp" alt="Vela comestible de chocolate encendida, derritiéndose sobre la mesa" width="800" height="1000"></div>
     <div class="hero-cta">
       <a class="cta js-buy" href="#oferta"><span>Quiero el recetario por $<span class="js-preco">249</span></span></a>
+      <p class="fine js-xpag" hidden>Paga en efectivo en OXXO o por transferencia · <a class="js-card" href="#oferta">Prefiero pagar con tarjeta</a></p>
       <p class="fine">35 recetas en una app en tu celular y en PDF, en español · Garantía de 7 días</p>
       <a class="see-all" href="#que-incluye">Ver todo lo que incluye ↓</a>
     </div>
@@ -386,8 +394,10 @@ footer p{margin:0 0 8px}
         <li>Bono gratis: empaques y etiquetas para regalo</li>
         <li>Bono gratis: kit para vender</li>
       </ul>
-      <a class="cta js-buy" href="#oferta"><span>Comprar ahora por $<span class="js-preco">249</span></span></a>
-      <p class="pay">Pago seguro · Acceso inmediato</p>
+      <a class="cta js-buy" href="#oferta"><span class="js-buy-txt">Comprar ahora por $<span class="js-preco">249</span></span></a>
+      <p class="pay js-xpag" hidden>Pagas en efectivo en cualquier OXXO o por transferencia SPEI. El acceso llega a tu correo cuando se acredita el pago.</p>
+      <a class="card-alt js-card js-xpag" href="#oferta" hidden>Pagar con tarjeta</a>
+      <p class="pay js-wiven">Pago seguro · Acceso inmediato</p>
       <div class="guar"><div class="seal">7</div><div><b>Garantía de 7 días.</b> Si no te gusta, pide el reembolso dentro de los 7 días después de la compra y te devolvemos todo.</div></div>
     </div>
   </div>
@@ -399,6 +409,7 @@ footer p{margin:0 0 8px}
     <details><summary>¿Está en español?</summary><p>Sí. La app, el recetario en PDF y los bonos están en español. Solo las videoclases están narradas en portugués, pero se entienden perfecto con la imagen.</p></details>
     <details><summary>¿Es solo PDF o tiene video?</summary><p>Tiene los dos, y una app. En la app Llama Dulce abres la receta en el celular, ves la videoclase cuando hay, armas la lista del súper y calculas el precio para vender. El recetario también viene en PDF, para imprimir.</p></details>
     <details><summary>¿Me da tiempo para el intercambio?</summary><p>Sí. La vela queda firme con una hora de congelador, y las de chocolate duran hasta 20 días. Puedes hacer la tanda el fin de semana y entregarla en la semana del intercambio.</p></details>
+    <details class="js-xpag" hidden><summary>¿Cómo pago en OXXO?</summary><p>Eliges OXXO al pagar y recibes una ficha con un código. Pagas en efectivo en cualquier tienda OXXO. Cuando se acredita el pago, el acceso llega a tu correo. Si prefieres, también puedes pagar por transferencia SPEI desde la app de tu banco, o con tarjeta.</p></details>
     <details><summary>¿Cómo lo recibo?</summary><p>En cuanto se acredita el pago, el acceso llega a tu correo. Para entrar a la app solo usas el correo de la compra y los 4 últimos números de tu celular, sin contraseña.</p></details>
     <details><summary>¿Necesito experiencia en la cocina?</summary><p>No. Si puedes mezclar mantequilla con especias y llenar un vaso, puedes hacerla. Las bases están explicadas paso a paso.</p></details>
     <details><summary>¿El pabilo se come?</summary><p>El pabilo es la única parte que no se come. El recetario te enseña a usar hilo 100% algodón crudo o pabilo de cáñamo apto para alimentos, y a quitarlo antes de comerte el fondo.</p></details>
@@ -437,11 +448,18 @@ footer p{margin:0 0 8px}
     zoom.addEventListener('click', fechar);
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fechar(); });
   }
-  if (C.checkoutUrl) {
-    var url = C.checkoutUrl;
-    var qs = location.search.replace(/^\?/, '');
-    if (qs) url += (url.indexOf('?') < 0 ? '?' : '&') + qs;
-    document.querySelectorAll('.js-buy').forEach(function(a){ a.href = url; });
+  var qs = location.search.replace(/^\?/, '');
+  var conQs = function(u){ return qs ? u + (u.indexOf('?') < 0 ? '?' : '&') + qs : u; };
+  if (C.xpagUrl) {
+    // OXXO / transferencia en primer plano (XPag); tarjeta como alternativa (Wiven)
+    document.querySelectorAll('.js-buy').forEach(function(a){ a.href = conQs(C.xpagUrl); });
+    document.querySelectorAll('.js-card').forEach(function(a){ a.href = conQs(C.checkoutUrl); });
+    document.querySelectorAll('.js-xpag').forEach(function(e){ e.hidden = false; });
+    document.querySelectorAll('.js-wiven').forEach(function(e){ e.hidden = true; });
+    var bt = document.querySelector('.js-buy-txt');
+    if (bt) bt.innerHTML = 'Pagar en OXXO o transferencia · $' + C.precoTxt;
+  } else if (C.checkoutUrl) {
+    document.querySelectorAll('.js-buy').forEach(function(a){ a.href = conQs(C.checkoutUrl); });
   }
   var st = document.getElementById('sticky'), hero = document.querySelector('.hero'), offer = document.getElementById('oferta');
   if ('IntersectionObserver' in window){
