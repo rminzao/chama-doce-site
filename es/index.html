@@ -14,11 +14,13 @@
 <script>
   // ===== CONFIGURACIÓN (Llama Dulce, México) =====
   window.CHAMA = {
-    checkoutUrl: '', // oferta en MXN de la Wiven (vacío = los botones bajan a la oferta)
+    checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmx9777r7008j01pukha982tk?offer=689FKIQ', // oferta MXN 249 en la Wiven
     pixelId: '2197140987674239',
     preco: 249,
     precoTxt: '249',
-    // Precio de cada parte vendida por separado en la Wiven (suman el "Todo por separado")
+    // Precio de cada parte vendida por separado en la Wiven (suman el "Todo por separado").
+    // mostrarSeparado: solo true cuando cada parte esté a la venta por separado en la Wiven.
+    mostrarSeparado: false,
     separado: { recetario: 249, videos: 99, algo: 49, empaques: 79, kit: 129 }
   };
 </script>
@@ -424,6 +426,7 @@ footer p{margin:0 0 8px}
   var total = 0;
   document.querySelectorAll('[data-p]').forEach(function(e){ var v = C.separado[e.getAttribute('data-p')] || 0; e.textContent = v; total += v; });
   document.getElementById('suma').textContent = total;
+  if (!C.mostrarSeparado) document.querySelectorAll('.old,.parts').forEach(function(e){ e.hidden = true; });
   var zoom = document.getElementById('zoom'), zimg = zoom && zoom.querySelector('img');
   if (zoom && zimg) {
     document.querySelectorAll('section img, .hero-photo-es img').forEach(function(im){
