@@ -9,8 +9,8 @@
 <meta property="og:description" content="35 receitas de velas comestíveis doces e salgadas. Para a ceia, para presentear e para vender por encomenda.">
 <meta property="og:image" content="img/hero.webp">
 <link rel="preload" as="image" href="img/vsl-poster.jpg" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces.woff2" crossorigin>
 <script>
   // ===== CONFIGURAÇÃO: troque aqui quando o checkout estiver pronto =====
   window.CHAMA = {
@@ -36,6 +36,8 @@ fbq('track','ViewContent',{content_name:'Receitario Chama Doce',value:window.CHA
 }
 </script>
 <style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans.woff2) format('woff2')}
 :root{
   --cocoa:#2A1710; --cocoa-2:#3D2419; --milk:#FFF8EE; --butter:#F3C969; --butter-d:#E0AE3F;
   --sage:#6E7F5B; --berry:#A3293B; --ink:#2A1710; --soft:#7B6355;
@@ -71,6 +73,10 @@ a{color:inherit}
 .hero .hero-txt h1{font-size:clamp(34px,8.4vw,58px)}
 .vsl{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16;max-height:72vh;margin:0 auto;width:100%;max-width:400px;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
 .vsl video{width:100%;height:100%;object-fit:cover;display:block}
+.zoom{position:fixed;inset:0;z-index:100000;background:rgba(20,10,6,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+.zoom[hidden]{display:none}
+.zoom img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
+.zoom button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,248,238,.15);color:#fff;font-size:20px;cursor:pointer}
 .vsl-sound{position:absolute;right:12px;bottom:12px;background:rgba(42,23,16,.82);color:#fff;border:1px solid rgba(243,201,105,.5);border-radius:999px;padding:8px 14px;font:600 14px var(--sans);cursor:pointer}
 .hero-grid{grid-template-areas:"txt" "vsl" "cta"}
 .hero-txt{grid-area:txt}.vsl{grid-area:vsl}.hero-cta{grid-area:cta}
@@ -395,13 +401,26 @@ footer p{margin:0 0 8px}
 
 <div class="sticky" id="sticky"><a class="cta js-buy" href="#oferta"><span>Quero o receitário por R$ <span class="js-preco">19,90</span></span></a></div>
 
+<div id="zoom" class="zoom" hidden role="dialog" aria-label="Foto ampliada"><img alt=""><button type="button" aria-label="Fechar">✕</button></div>
 <script>
 (function(){
   // Repassa UTMs/fbclid do anúncio para o checkout (a Wiven lê da URL)
   document.querySelectorAll('.js-preco').forEach(function(e){ e.textContent = window.CHAMA.precoTxt; });
   var bar = document.querySelector('.bar'); if (bar && window.CHAMA.precoTxt !== '19,90') bar.textContent = bar.textContent.replace('19,90', window.CHAMA.precoTxt);
   var v = document.getElementById('vsl'), sb = document.getElementById('vsl-sound');
-  if (v && sb) sb.addEventListener('click', function(){ v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); } sb.textContent = v.muted ? '🔊 Ouvir' : '🔇 Silenciar'; });
+  var som = function(){ v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); } sb.textContent = v.muted ? '🔊 Ouvir' : '🔇 Silenciar'; };
+  if (v && sb) { sb.addEventListener('click', som); v.addEventListener('click', som); v.style.cursor = 'pointer'; }
+  // Toque numa foto abre ela grande (no mapa de cliques do Clarity as pessoas tocavam nas fotos e nada acontecia)
+  var zoom = document.getElementById('zoom'), zimg = zoom && zoom.querySelector('img');
+  if (zoom && zimg) {
+    document.querySelectorAll('section img').forEach(function(im){
+      im.style.cursor = 'zoom-in';
+      im.addEventListener('click', function(){ zimg.src = im.currentSrc || im.src; zimg.alt = im.alt; zoom.hidden = false; document.body.style.overflow = 'hidden'; });
+    });
+    var fechar = function(){ zoom.hidden = true; document.body.style.overflow = ''; };
+    zoom.addEventListener('click', fechar);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fechar(); });
+  }
   var url = window.CHAMA.checkoutUrl;
   var qs = location.search.replace(/^\?/, '');
   if (qs) url += (url.indexOf('?') < 0 ? '?' : '&') + qs;
