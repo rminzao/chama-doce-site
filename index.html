@@ -15,6 +15,7 @@
   // ===== CONFIGURAÇÃO: troque aqui quando o checkout estiver pronto =====
   window.CHAMA = {
     checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmx852bwt018m01okldjcoq6g?offer=3T9UVII', // checkout Wiven R$19,90 (bumps, upsell e downsell configurados na Wiven). Kiwify antiga: https://pay.kiwify.com.br/S5GIXXh
+    abKiwify: 'https://pay.kiwify.com.br/S5GIXXh', // teste A/B de checkout desde 05/12 (Kiwify x Wiven), sem order bump nos dois
     pixelId: '2197140987674239',       // Pixel Chama Doce - Velas
     preco: 19.90,
     precoTxt: '19,90'
@@ -452,6 +453,19 @@ footer p{margin:0 0 8px}
     var fechar = function(){ zoom.hidden = true; document.body.style.overflow = ''; };
     zoom.addEventListener('click', fechar);
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fechar(); });
+  }
+  // Teste A/B de checkout (R$19,90): metade dos visitantes vai para a Kiwify, metade para a Wiven.
+  // O sorteio fica guardado no navegador, então a mesma pessoa cai sempre no mesmo checkout.
+  // O painel separa as vendas por plataforma. Para encerrar o teste, apague o abKiwify.
+  if (window.CHAMA.abKiwify && window.CHAMA.preco === 19.90) {
+    var ck = null;
+    try { ck = localStorage.getItem('cd_ck'); } catch (e) {}
+    if (ck !== 'k' && ck !== 'w') {
+      ck = Math.random() < 0.5 ? 'k' : 'w';
+      try { localStorage.setItem('cd_ck', ck); } catch (e) {}
+    }
+    if (ck === 'k') window.CHAMA.checkoutUrl = window.CHAMA.abKiwify;
+    window.CHAMA.checkoutAB = ck;
   }
   var url = window.CHAMA.checkoutUrl;
   var qs = location.search.replace(/^\?/, '');
