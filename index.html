@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chama Doce · Receitário de Velas Comestíveis Gourmet</title>
-<meta name="description" content="35 receitas de velas comestíveis doces e salgadas que derretem em molho na mesa. App no celular e PDF, com acesso imediato.">
-<meta property="og:title" content="A vela que você acende e come">
+<meta name="description" content="A vela de chocolate que vira presente de amigo secreto: 35 receitas, o Kit Amigo Secreto para imprimir e 6 bônus, no app do celular.">
+<meta property="og:title" content="O presente de amigo secreto que ninguém vai adivinhar que você fez">
 <meta property="og:description" content="35 receitas de velas comestíveis doces e salgadas. Para a ceia, para presentear e para vender por encomenda.">
 <meta property="og:image" content="img/hero.webp">
 <link rel="preload" as="image" href="img/vsl-poster.jpg" fetchpriority="high">
@@ -14,19 +14,15 @@
 <script>
   // ===== CONFIGURAÇÃO: troque aqui quando o checkout estiver pronto =====
   window.CHAMA = {
-    checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmx852bwt018m01okldjcoq6g?offer=3T9UVII', // checkout Wiven R$19,90 (bumps, upsell e downsell configurados na Wiven). Kiwify antiga: https://pay.kiwify.com.br/S5GIXXh
-    abKiwify: 'https://pay.kiwify.com.br/S5GIXXh', // teste A/B de checkout desde 05/12 (Kiwify x Wiven), sem order bump nos dois
+    // 07/12: oferta de amigo secreto na Kiwify. R$37 com o Kit Amigo Secreto (5 order bumps de fim de ano no checkout)
+    // e, no pop-up do botão de comprar, o Chama Doce Completo por R$47 (receitário + kit + os 5 packs, sem bumps).
+    // Antes: R$19,90 (Wiven 3T9UVII / Kiwify S5GIXXh) e R$37 na Wiven (EDATCN3).
+    checkoutUrl: 'https://pay.kiwify.com.br/ETuCS3k',
+    completoUrl: 'https://pay.kiwify.com.br/mn9rMpv',
     pixelId: '2197140987674239',       // Pixel Chama Doce - Velas
-    preco: 19.90,
-    precoTxt: '19,90'
+    preco: 37,
+    precoTxt: '37'
   };
-  // Teste de preço: ?v=37 vai para o produto "Receitário + Kit Amigo Secreto" (R$37) na Wiven. Kiwify antiga: https://pay.kiwify.com.br/ETuCS3k
-  if (new URLSearchParams(location.search).get('v') === '37') {
-    window.CHAMA.checkoutUrl = 'https://checkout.wiven.com.br/checkout/cmx8d2hml2el101q45nblndvn?offer=EDATCN3';
-    window.CHAMA.preco = 37;
-    window.CHAMA.precoTxt = '37';
-    document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.only37').forEach(function(e){e.hidden=false})});
-  }
 </script>
 <!-- Meta Pixel (não dispara em pré-visualização) -->
 <script>
@@ -67,7 +63,7 @@ a{color:inherit}
 .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero h1{font-size:clamp(40px,10vw,68px);margin-bottom:16px}
 .hero .lead{font-size:19px;color:#F1E2D2;max-width:30ch}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--butter);color:var(--cocoa);font-weight:700;font-size:18px;text-decoration:none;padding:18px 28px;border-radius:999px;border:0;cursor:pointer;width:100%;max-width:420px;box-shadow:0 10px 0 -4px var(--butter-d);transition:transform .12s, box-shadow .12s}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--butter);color:var(--cocoa);font-weight:700;font-size:18px;text-decoration:none;padding:18px 18px;border-radius:999px;border:0;cursor:pointer;width:100%;max-width:420px;box-shadow:0 10px 0 -4px var(--butter-d);transition:transform .12s, box-shadow .12s}
 .cta:hover{transform:translateY(-1px)}
 .cta:active{transform:translateY(3px);box-shadow:0 5px 0 -4px var(--butter-d)}
 .fine{font-size:14px;color:#CDB7A5;margin-top:12px}
@@ -203,13 +199,35 @@ footer p{margin:0 0 8px}
 
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;display:none}
 .sticky .cta{max-width:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pack{display:flex;gap:10px;align-items:flex-end;justify-content:center;margin:16px 0 4px}
+.pack img{width:30%;max-width:120px;border-radius:8px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.mini-v{position:relative;max-width:340px;margin:18px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px -16px rgba(42,23,16,.5);aspect-ratio:9/16;background:#2a1710}
+.mini-v video{width:100%;height:100%;object-fit:cover;display:block}
+.up{position:fixed;inset:0;z-index:100000;background:rgba(20,10,6,.72);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.up[hidden]{display:none}
+.up-card{position:relative;background:var(--milk);color:var(--ink);border-radius:22px;max-width:420px;width:100%;padding:26px 20px 20px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.up-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;color:var(--soft);cursor:pointer;padding:6px}
+.up-off{display:inline-block;background:var(--berry);color:#fff;font:800 30px/1 var(--sans);padding:10px 16px;border-radius:12px;transform:rotate(-3deg);margin-bottom:10px}
+.up-k{margin:0;color:var(--berry);font-weight:700;font-size:15px}
+.up-card h2{font-size:26px;margin:4px 0 6px}
+.up-sub{font-size:15px;color:var(--soft);margin:0 0 10px}
+.up-l{list-style:none;margin:0 0 10px;padding:0;text-align:left;font-size:14px}
+.up-l li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #e6d3bd}
+.up-l b{white-space:nowrap;color:var(--soft);font-weight:600}
+.up-de{margin:6px 0 0;font-size:15px;color:var(--soft)}
+.up-de s{color:var(--berry)}
+.up-por{font-family:var(--serif);font-weight:700;font-size:56px;line-height:1;margin:4px 0 2px;color:var(--cocoa)}
+.up-por small{font-size:22px;vertical-align:top;margin-right:4px}
+.up-eco{display:inline-block;background:#e7f1df;color:#3f6b2f;font-weight:700;font-size:15px;padding:5px 12px;border-radius:999px;margin:6px 0 14px}
+.up-sim{max-width:none}
+.up-nao{display:block;margin-top:12px;font-size:14px;color:var(--soft)}
 @media (max-width:879px){.sticky.on{display:block}}
 </style>
 <script src="clarity.js" data-pagina="vendas" defer></script>
 </head>
 <body>
 
-<div class="bar">Preço especial de Natal: R$ 19,90 até HOJEEEEEEEEE!!!</div>
+<div class="bar">Oferta de amigo secreto: Kit Amigo Secreto incluso, por R$ 37</div>
 
 <header class="hero">
   <div class="wrap hero-grid">
@@ -221,8 +239,13 @@ footer p{margin:0 0 8px}
     <div class="vsl"><video id="vsl" src="img/vsl.mp4" poster="img/vsl-poster.jpg" playsinline muted loop autoplay preload="metadata" aria-label="Vídeo: vela de chocolate na caixinha de presente, acesa e comida com morango"></video>
       <button type="button" class="vsl-sound" id="vsl-sound">🔊 Ouvir</button></div>
     <div class="hero-cta">
-      <a class="cta js-buy" href="#oferta"><span>Quero o receitário por R$ <span class="js-preco">19,90</span></span></a>
-      <p class="fine">35 receitas no app do celular e em PDF + 6 bônus grátis · Garantia de 7 dias</p>
+      <a class="cta js-buy" href="#oferta"><span>Quero fazer o meu presente <span style="white-space:nowrap">· R$ <span class="js-preco">37</span></span></span></a>
+      <div class="pack" aria-label="O que você recebe">
+        <img src="img/bonus/receitario.webp" alt="Receitário Chama Doce" width="160" height="214" decoding="async">
+        <img src="img/bonus/kit.webp" alt="Kit Amigo Secreto" width="160" height="214" decoding="async">
+        <img src="img/app/receitas.webp" alt="App Chama Doce no celular" width="160" height="320" decoding="async">
+      </div>
+      <p class="fine">35 receitas no app e em PDF + Kit Amigo Secreto para imprimir + 6 bônus · Pagamento único · Garantia de 7 dias</p>
       <a class="see-all" href="#o-que-vem">Ver tudo o que vem no receitário ↓</a>
     </div>
   </div>
@@ -245,6 +268,14 @@ footer p{margin:0 0 8px}
 })();
 </script>
 <svg class="drip" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path class="d" d="M0 0h1440v22c-38 0-44 30-70 30s-28-30-62-30c-30 0-30 58-62 58s-30-58-64-58c-40 0-44 18-86 18s-46-18-90-18c-36 0-38 44-70 44s-34-44-72-44c-44 0-48 26-92 26s-46-26-88-26c-34 0-36 64-70 64s-34-64-70-64c-44 0-48 20-90 20s-44-20-86-20c-36 0-38 38-70 38s-34-38-68-38c-40 0-46 28-88 28S52 22 0 22z"/></svg>
+
+<section class="mini" style="padding-bottom:0">
+  <div class="wrap narrow">
+    <h2>Veja tudo o que você recebe</h2>
+    <p style="margin-top:10px;color:var(--soft)">O receitário no app do celular, a lista de compras, a calculadora de preço, os bônus e o Kit Amigo Secreto. Em 24 segundos.</p>
+    <div class="mini-v"><video id="mini" src="videos/tudo-que-vem.mp4" poster="videos/tudo-que-vem.jpg" playsinline muted loop preload="none" aria-label="Vídeo: o que vem no Chama Doce, do app ao Kit Amigo Secreto"></video><button type="button" class="vsl-sound" id="mini-sound">🔊 Ouvir</button></div>
+  </div>
+</section>
 
 <section style="padding-bottom:0">
   <div class="wrap narrow">
@@ -287,7 +318,7 @@ footer p{margin:0 0 8px}
       <figure><video src="videos/tutorial-vela-salgada.mp4" poster="videos/tutorial-vela-salgada.jpg" controls playsinline preload="none"></video><figcaption>Vela salgada de manteiga, do fogão à mesa</figcaption></figure>
       <figure><video src="videos/vela-no-pao.mp4" poster="videos/vela-no-pao.jpg" controls playsinline preload="none"></video><figcaption>Vela no pão italiano, montada na tábua</figcaption></figure>
     </div>
-    <div style="text-align:center;margin-top:24px"><a class="cta js-buy" href="#oferta"><span>Quero aprender por R$ <span class="js-preco">19,90</span></span></a></div>
+    <div style="text-align:center;margin-top:24px"><a class="cta js-buy" href="#oferta"><span>Quero fazer o meu presente <span style="white-space:nowrap">· R$ <span class="js-preco">37</span></span></span></a></div>
   </div>
 </section>
 
@@ -303,38 +334,12 @@ footer p{margin:0 0 8px}
 </section>
 
 <section style="padding-top:0">
-  <div class="wrap">
-    <h2 class="narrow" style="margin:0">Salgadas para o pão, doces para as frutas</h2>
-    <div class="flavors">
-      <div class="flv salt"><img src="img/salgadas.webp" alt="Vela de manteiga de alho e ervas acesa dentro de um pão italiano"  width="1100" height="733" loading="lazy" decoding="async">
-        <div class="in"><h3>14 velas salgadas</h3><ul><li>Alho e ervas, alho assado com alecrim</li><li>Parmesão, provolone, gorgonzola com nozes</li><li>Mel picante, bacon, chimichurri</li><li>Carne-seca com manteiga de garrafa</li></ul></div></div>
-      <div class="flv sweet"><img src="img/doces.webp" alt="Velas doces de chocolate, morango e doce de leite derretendo sobre mármore"  width="1100" height="733" loading="lazy" decoding="async">
-        <div class="in"><h3>14 velas doces</h3><ul><li>Chocolate que vira fondue</li><li>Brigadeiro, doce de leite com flor de sal</li><li>Canela e mel para o panetone</li><li>Paçoca, prestígio, pistache</li></ul></div></div>
-    </div>
-    <p style="margin-top:18px;color:var(--soft)">E mais 7 especiais: vegana doce e salgada, sem adição de açúcar, a vela com cobertura escorrida, o centro de mesa no pão italiano e as mini velas para lembrancinha.</p>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="narrow">
-      <h2>Tudo num app no seu celular</h2>
-      <p style="margin-top:10px;color:var(--soft)">Você entra com o e-mail da compra, sem senha. Abre a receita na cozinha, marca a lista no mercado e vê quanto cobrar se for vender. E ainda leva o PDF para imprimir.</p>
-    </div>
-    <div class="apps">
-      <figure><img src="img/app/receitas.webp" alt="Tela de receitas do app Chama Doce, com foto de cada vela" width="420" height="840" loading="lazy" decoding="async"><figcaption>As 35 receitas, com foto e vídeo</figcaption></figure>
-      <figure><img src="img/app/lista.webp" alt="Tela da lista de compras do app, com os ingredientes para marcar" width="420" height="840" loading="lazy" decoding="async"><figcaption>A lista de compras das velas que você escolher</figcaption></figure>
-      <figure><img src="img/app/preco.webp" alt="Tela da calculadora de preço do app, mostrando o preço sugerido por vela" width="420" height="840" loading="lazy" decoding="async"><figcaption>Quanto cobrar por vela, já com o lucro</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
   <div class="wrap narrow">
     <div class="inside">
       <h2>O que vem no receitário</h2>
       <ul class="check">
-        <li><b>35 receitas</b>, cada uma com ingredientes, modo de fazer, validade e sugestão do que servir junto</li>
+        <li><b>35 receitas:</b> 14 velas doces de chocolate para presentear (fondue, brigadeiro, doce de leite, paçoca, pistache…), 14 salgadas para a ceia e 7 especiais, como as mini velas para lembrancinha</li>
+        <li><b>Cada receita</b> com ingredientes, modo de fazer, validade e o que servir junto</li>
         <li><b>As 3 bases</b> que sustentam todas as receitas: manteiga, chocolate e chocolate branco</li>
         <li><b>O pavio do jeito certo:</b> qual material usar e como preparar para queimar limpo</li>
         <li><b>Tabela de problemas e soluções:</b> temperos que afundam, chama alta, vela que racha</li>
@@ -348,31 +353,20 @@ footer p{margin:0 0 8px}
 <section class="gifts" id="o-que-vem">
   <div class="wrap">
     <div class="narrow">
-      <h2>Junto com o receitário, você leva 6 bônus grátis</h2>
-      <p class="sub">Tudo chega no mesmo e-mail, logo depois do pagamento. Você não paga nada a mais por eles.</p>
+      <h2>Você leva o receitário, o Kit Amigo Secreto e 6 bônus</h2>
+      <p class="sub">Tudo fica no app do celular logo depois do pagamento, e o acesso também chega no seu e-mail.</p>
     </div>
     <div class="glist">
       <div class="gift main"><img src="img/bonus/receitario.webp" alt="Capa do Receitário Chama Doce" loading="lazy" decoding="async"><div><span class="tag">O RECEITÁRIO</span><h3>35 receitas de velas comestíveis</h3><p>Doces e salgadas, com as 3 bases, o pavio certo e a validade de cada uma.</p></div></div>
+      <div class="gift main"><img src="img/bonus/kit.webp" alt="Capa do Kit Amigo Secreto" loading="lazy" decoding="async"><div><span class="tag">PARA O AMIGO SECRETO</span><h3>Kit Amigo Secreto</h3><p>Etiquetas, cartões de mensagem, cinta e molde de caixinha para imprimir. Sua vela vira presente pronto.</p></div></div>
       <div class="gift"><img class="wide" src="img/bonus/b1.webp" alt="Vídeo-aula da vela de chocolate" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 1</span><h3>5 vídeo-aulas passo a passo</h3><p>Alho e ervas, chocolate que vira fondue, chocolate branco com morango, canela e mel, e o centro de mesa no pão.</p></div></div>
       <div class="gift"><img src="img/bonus/b2.webp" alt="Capa do bônus Deu errado? Conserta assim" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 2</span><h3>Deu errado? Conserta assim</h3><p>Os 12 problemas mais comuns, como tempero que afunda e chama alta, e como resolver cada um.</p></div></div>
       <div class="gift"><img src="img/bonus/b3.webp" alt="Capa do bônus Embalagens e Etiquetas" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 3</span><h3>Embalagens e etiquetas para presente</h3><p>Materiais baratos, 4 montagens de embalagem e etiquetas prontas para imprimir.</p></div></div>
       <div class="gift"><img src="img/bonus/b4.webp" alt="Capa do bônus Calendário de Datas" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 4</span><h3>Calendário de datas</h3><p>Que vela fazer em cada mês do ano, para nunca ficar sem motivo para fazer ou vender.</p></div></div>
       <div class="gift"><img src="img/bonus/b5.webp" alt="Capa do bônus Kit pra Vender" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 5</span><h3>Kit pra vender, com planilha</h3><p>Como calcular o preço, onde vender, respostas prontas para o WhatsApp e a planilha de custos e encomendas.</p></div></div>
       <div class="gift"><img src="img/bonus/b6.webp" alt="Capa do bônus Onde Comprar Tudo" loading="lazy" decoding="async"><div><span class="tag">BÔNUS GRÁTIS 6</span><h3>Onde comprar tudo</h3><p>O que comprar, onde achar e o que digitar na busca: pavio, ingredientes, formas e embalagens, com a lista do primeiro lote.</p></div></div>
-      <div class="gift only37" hidden><img src="img/bonus/kit.webp" alt="Capa do Kit Amigo Secreto" loading="lazy" decoding="async"><div><span class="tag">SÓ NESTA OFERTA</span><h3>Kit Amigo Secreto</h3><p>Etiquetas, cartões de mensagem, cinta e molde de caixinha para imprimir. Sua vela vira presente pronto.</p></div></div>
     </div>
-    <div style="text-align:center;margin-top:30px"><a class="cta js-buy" href="#oferta">Quero o receitário e os 6 bônus</a></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2 class="narrow" style="margin:0">Para presentear, para a ceia, para vender</h2>
-    <div class="uses">
-      <div class="use"><img src="img/kitamigo.webp" alt="Vela de chocolate embrulhada para o amigo secreto" width="600" height="600" loading="lazy" decoding="async"><div><h3>De presente</h3><p style="color:var(--soft);margin:6px 0 0">Na caixinha com etiqueta, para o amigo secreto, a professora, a sogra.</p></div></div>
-      <div class="use"><img src="img/ceia.webp" alt="Mesa da ceia com velas comestíveis" width="600" height="600" loading="lazy" decoding="async"><div><h3>Na mesa da ceia</h3><p style="color:var(--soft);margin:6px 0 0">Um centro de mesa que vira entrada. Ninguém esquece.</p></div></div>
-      <div class="use"><img src="img/encomendas.webp" alt="" loading="lazy" decoding="async"><div><h3>Por encomenda</h3><p style="color:var(--soft);margin:6px 0 0">Ingredientes de mercado e embalagem simples. O guia mostra como montar o cardápio.</p></div></div>
-    </div>
+    <div style="text-align:center;margin-top:30px"><a class="cta js-buy" href="#oferta">Quero o receitário, o kit e os 6 bônus</a></div>
   </div>
 </section>
 
@@ -381,7 +375,7 @@ footer p{margin:0 0 8px}
     <div class="xmas">
       <img src="img/natal.webp" alt="Velas de Natal comestíveis: árvore de ervas, boneco de neve de chocolate branco e rena de chocolate"  width="1100" height="733" loading="lazy" decoding="async">
       <div class="in"><h2 style="color:var(--milk)">Quer ir além no Natal?</h2>
-        <p style="margin-top:12px">Na hora da compra você pode incluir o <b>Pack Velas de Natal e Ano Novo</b> por mais R$ 9,90: 13 modelos, como árvore de ervas, boneco de neve, rena, relógio da virada e taça dourada, com etiquetas temáticas. E também a <b>Ceia de Natal Doce</b>, com 20 sobremesas, por R$ 17, as <b>Velas Coloridas</b>, as <b>Mini Velas para Lembrancinha</b> e as <b>Velas de Boteco & Churrasco</b>. Tudo opcional.</p></div>
+        <p style="margin-top:12px">Na tela de pagamento você pode incluir o <b>Pack Velas de Natal e Ano Novo</b> por mais R$ 9,90: 13 modelos, como árvore de ervas, boneco de neve, rena, relógio da virada e taça dourada, com etiquetas temáticas. E também a <b>Ceia de Natal Doce</b>, com 20 sobremesas, as <b>Velas Coloridas</b>, as <b>Mini Velas para Lembrancinha</b> e as <b>Velas de Boteco & Churrasco</b>. Tudo opcional, ou tudo junto no <b>Chama Doce Completo</b>, com desconto.</p></div>
     </div>
   </div>
 </section>
@@ -389,11 +383,12 @@ footer p{margin:0 0 8px}
 <section id="oferta" style="padding-top:0">
   <div class="wrap narrow">
     <div class="offer">
-      <h2>Receitário Chama Doce</h2>
+      <h2>Chama Doce · Amigo Secreto</h2>
       <p style="color:#E9D6C4;margin-top:8px">Pagamento único. Acesso na hora pelo app no celular e pelo e-mail.</p>
-      <div class="price"><small>R$</small><span class="js-preco">19,90</span></div>
+      <div class="price"><small>R$</small><span class="js-preco">37</span></div>
       <ul class="check">
         <li class="li-app"><img src="img/app/receitas.webp" alt="" width="420" height="840" loading="lazy" decoding="async"><span><b>App Chama Doce no celular:</b> as 35 receitas, vídeo-aulas, lista de compras e calculadora de preço</span></li>
+        <li><b>Kit Amigo Secreto:</b> etiquetas, cartões de mensagem, cinta e molde de caixinha</li>
         <li>Receitário completo em PDF, para imprimir</li>
         <li>As 3 bases, o pavio e a tabela de problemas e soluções</li>
         <li>Bônus grátis: 5 vídeo-aulas passo a passo</li>
@@ -402,9 +397,9 @@ footer p{margin:0 0 8px}
         <li>Bônus grátis: calendário de datas</li>
         <li>Bônus grátis: kit pra vender, com planilha</li>
         <li>Bônus grátis: onde comprar tudo</li>
-        <li class="only37" hidden>Kit Amigo Secreto: etiquetas, cartões e molde de caixinha</li>
+        
       </ul>
-      <a class="cta js-buy" href="#oferta"><span>Comprar agora por R$ <span class="js-preco">19,90</span></span></a>
+      <a class="cta js-buy" href="#oferta"><span>Comprar agora por R$ <span class="js-preco">37</span></span></a>
       <p class="pay">Pix ou cartão · Acesso imediato</p>
       <div class="guar"><div class="seal">7</div><div><b>Garantia de 7 dias.</b> Se não gostar, peça o reembolso dentro de 7 dias após a compra e devolvemos todo o valor.</div></div>
     </div>
@@ -432,17 +427,46 @@ footer p{margin:0 0 8px}
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="cta js-buy" href="#oferta"><span>Quero o receitário por R$ <span class="js-preco">19,90</span></span></a></div>
+<div class="sticky" id="sticky"><a class="cta js-buy" href="#oferta"><span>Quero fazer o meu presente <span style="white-space:nowrap">· R$ <span class="js-preco">37</span></span></span></a></div>
+
+<div id="up" class="up" hidden role="dialog" aria-modal="true" aria-labelledby="up-t">
+  <div class="up-card">
+    <button type="button" class="up-x" aria-label="Fechar">✕</button>
+    <div class="up-off">−56%</div>
+    <p class="up-k">Espera! Antes de pagar</p>
+    <h2 id="up-t">Leve o Chama Doce Completo</h2>
+    <p class="up-sub">Tudo da oferta de R$ 37 e mais os 5 packs de fim de ano:</p>
+    <ul class="up-l">
+      <li><span>Receitário + Kit Amigo Secreto + 6 bônus</span><b>R$ 37,00</b></li>
+      <li><span>Pack Velas de Natal e Ano Novo</span><b>R$ 9,90</b></li>
+      <li><span>Ceia de Natal Doce (20 sobremesas)</span><b>R$ 27,00</b></li>
+      <li><span>Mini Velas para Lembrancinha</span><b>R$ 12,90</b></li>
+      <li><span>Velas Coloridas</span><b>R$ 9,90</b></li>
+      <li><span>Velas de Boteco e Churrasco</span><b>R$ 9,90</b></li>
+    </ul>
+    <p class="up-de">Comprando separado: <s>R$ 106,60</s></p>
+    <p class="up-por"><small>R$</small>47</p>
+    <p class="up-eco">Você economiza R$ 59,60</p>
+    <a class="cta up-sim" href="#">Quero o Completo por R$ 47</a>
+    <a class="up-nao" href="#">Não, quero só o de R$ 37</a>
+  </div>
+</div>
 
 <div id="zoom" class="zoom" hidden role="dialog" aria-label="Foto ampliada"><img alt=""><button type="button" aria-label="Fechar">✕</button></div>
 <script>
 (function(){
   // Repassa UTMs/fbclid do anúncio para o checkout (a Wiven lê da URL)
   document.querySelectorAll('.js-preco').forEach(function(e){ e.textContent = window.CHAMA.precoTxt; });
-  var bar = document.querySelector('.bar'); if (bar && window.CHAMA.precoTxt !== '19,90') bar.textContent = bar.textContent.replace('19,90', window.CHAMA.precoTxt);
   var v = document.getElementById('vsl'), sb = document.getElementById('vsl-sound');
   var som = function(){ v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); } sb.textContent = v.muted ? '🔊 Ouvir' : '🔇 Silenciar'; };
   if (v && sb) { sb.addEventListener('click', som); v.addEventListener('click', som); v.style.cursor = 'pointer'; }
+  // Mini-VSL: toca sem som quando aparece na tela; toque liga o som
+  var m = document.getElementById('mini'), ms = document.getElementById('mini-sound');
+  if (m && ms) {
+    var msom = function(){ m.muted = !m.muted; if (!m.muted) { m.currentTime = 0; } m.play(); ms.textContent = m.muted ? '🔊 Ouvir' : '🔇 Silenciar'; };
+    ms.addEventListener('click', msom); m.addEventListener('click', msom); m.style.cursor = 'pointer';
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ if (e[0].isIntersecting) { m.play().catch(function(){}); } else { m.pause(); } }, {threshold:.4}).observe(m);
+  }
   // Toque numa foto abre ela grande (no mapa de cliques do Clarity as pessoas tocavam nas fotos e nada acontecia)
   var zoom = document.getElementById('zoom'), zimg = zoom && zoom.querySelector('img');
   if (zoom && zimg) {
@@ -454,23 +478,25 @@ footer p{margin:0 0 8px}
     zoom.addEventListener('click', fechar);
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fechar(); });
   }
-  // Teste A/B de checkout (R$19,90): metade dos visitantes vai para a Kiwify, metade para a Wiven.
-  // O sorteio fica guardado no navegador, então a mesma pessoa cai sempre no mesmo checkout.
-  // O painel separa as vendas por plataforma. Para encerrar o teste, apague o abKiwify.
-  if (window.CHAMA.abKiwify && window.CHAMA.preco === 19.90) {
-    var ck = null;
-    try { ck = localStorage.getItem('cd_ck'); } catch (e) {}
-    if (ck !== 'k' && ck !== 'w') {
-      ck = Math.random() < 0.5 ? 'k' : 'w';
-      try { localStorage.setItem('cd_ck', ck); } catch (e) {}
-    }
-    if (ck === 'k') window.CHAMA.checkoutUrl = window.CHAMA.abKiwify;
-    window.CHAMA.checkoutAB = ck;
-  }
-  var url = window.CHAMA.checkoutUrl;
+  // Repassa UTMs/fbclid do anúncio para o checkout (a Kiwify lê da URL)
   var qs = location.search.replace(/^\?/, '');
-  if (qs) url += (url.indexOf('?') < 0 ? '?' : '&') + qs;
+  var comQs = function(u){ return qs ? u + (u.indexOf('?') < 0 ? '?' : '&') + qs : u; };
+  var url = comQs(window.CHAMA.checkoutUrl), urlCompleto = comQs(window.CHAMA.completoUrl);
   document.querySelectorAll('.js-buy').forEach(function(a){ a.href = url; });
+  // Pop-up do Completo: aparece quando a pessoa clica em comprar, antes de ir ao checkout.
+  var up = document.getElementById('up');
+  if (up && window.CHAMA.completoUrl) {
+    up.querySelector('.up-sim').href = urlCompleto;
+    up.querySelector('.up-nao').href = url;
+    var abrir = function(e){ e.preventDefault(); up.hidden = false; document.body.style.overflow = 'hidden'; if (window.clarity) clarity('event', 'popup_completo'); };
+    var fecharUp = function(){ up.hidden = true; document.body.style.overflow = ''; };
+    document.querySelectorAll('.js-buy').forEach(function(a){ a.addEventListener('click', abrir); });
+    up.querySelector('.up-x').addEventListener('click', fecharUp);
+    up.addEventListener('click', function(e){ if (e.target === up) fecharUp(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !up.hidden) fecharUp(); });
+    up.querySelector('.up-sim').addEventListener('click', function(){ if (window.clarity) clarity('event', 'popup_completo_sim'); });
+    up.querySelector('.up-nao').addEventListener('click', function(){ if (window.clarity) clarity('event', 'popup_completo_nao'); });
+  }
   var st = document.getElementById('sticky'), hero = document.querySelector('.hero'), offer = document.getElementById('oferta');
   if ('IntersectionObserver' in window){
     var heroVis = true, offerVis = false;
